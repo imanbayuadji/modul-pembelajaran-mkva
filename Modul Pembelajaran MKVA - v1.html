@@ -1,0 +1,3798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Modul Pembelajaran MKVA (M.74SPS03.095.1) — Memberikan Kontribusi dalam Validasi Asesmen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --on-positive-container: #004d29;
+      --warning: #8a4b00;
+      --warning-container: #fef3c7;
+      --on-warning-container: #5c3200;
+      --error-container: #fde8e5;
+      --on-error-container: #8a1f11;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Focus */
+      --focus: var(--primary);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Login Tab / Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--top-index-rule);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-xl);
+    }
+    .login-tab-bar {
+      display: flex;
+      border-bottom: 2px solid var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+    .login-tab-item {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .login-error {
+      display: none;
+      border-left: var(--inset-error-rule);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .login-error.is-visible {
+      display: block;
+    }
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Sticky Top Header Bar (requested to stay at top while scrolling) */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--background);
+      border-top: var(--top-index-rule);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .unit-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-xs);
+    }
+
+    .scope-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-right: var(--space-xs);
+    }
+
+    .scope-group label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .scope-select {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.35rem 1.75rem 0.35rem 0.5rem;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .header-nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-xs);
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      scrollbar-width: thin;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .nav-link:hover {
+      text-decoration-thickness: 3px;
+      color: var(--primary);
+    }
+
+    .nav-link:visited {
+      color: var(--secondary);
+    }
+
+    /* Status banner & PNG preview inside header area */
+    .status-banner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-xs) var(--space-lg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .status-banner.is-visible { display: flex; }
+    .status-banner.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-banner.is-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .png-preview-panel {
+      max-width: 1220px;
+      margin: var(--space-md) auto 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--inset-positive-rule);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .png-preview-panel.is-visible { display: block; }
+    .png-preview-panel img {
+      max-width: 100%;
+      max-height: 460px;
+      border: 1px solid var(--outline);
+      display: block;
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.875rem;
+      min-height: 36px;
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .button:hover { background: var(--tertiary); }
+    .button:active { transform: translateY(2px); box-shadow: none; }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover { background: var(--surface-container); }
+
+    .button--compact {
+      padding: 0.375rem 0.6875rem;
+      font-size: 0.8125rem;
+      min-height: 36px;
+    }
+
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: none;
+    }
+
+    /* Focus treatment (Handbook yellow focus) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    .matrix-cell-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Layout Container */
+    .page-wrapper {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-wrapper * { min-width: 0; }
+
+    section {
+      scroll-margin-top: 120px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    h4 {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 72ch;
+    }
+
+    .lead-text {
+      font-size: 1.125rem;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin-top: var(--space-sm);
+    }
+
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Status Tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.5rem;
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .status-tag--muted {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Two-column editorial split */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables (Handbook: ruled, no vertical lines, tabular-nums) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    thead th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+    }
+    .table-bordered thead th {
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .num-col {
+      width: 3rem;
+      font-weight: 700;
+    }
+
+    /* Segmented Tabs for Form Bantu & Periode */
+    .period-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-group label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.625rem;
+      width: 100%;
+    }
+
+    select {
+      padding-right: 2rem;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .check-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: 0.25rem 0;
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* FR.VA Paper Sheet */
+    .frva-sheet {
+      border: 2px solid var(--on-surface);
+      background: var(--background);
+      padding: var(--space-lg);
+    }
+
+    .frva-block-title {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 800;
+      font-size: 1rem;
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+
+    .frva-block-title:first-child {
+      margin-top: 0;
+    }
+
+    /* Matrix Aspect Cells */
+    .row-locked {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .row-active {
+      background: var(--background);
+    }
+
+    .matrix-cell-btn {
+      width: 40px;
+      height: 36px;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .matrix-cell-btn[data-state="V"] {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    .matrix-cell-btn[data-state="X"] {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .matrix-cell-btn:disabled {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Collapsibles */
+    details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      color: var(--tertiary);
+      list-style-position: inside;
+    }
+
+    details[open] summary {
+      margin-bottom: var(--space-sm);
+      color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Options */
+    .quiz-card {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .quiz-opt:hover { background: var(--surface-container); }
+    .quiz-opt.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* SVG Schematics */
+    .diagram-box {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Print Header (hidden on screen, visible on print/PDF) */
+    .print-only-header {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .header-nav {
+        padding: 0 var(--space-md) var(--space-xs);
+      }
+      .page-wrapper {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .frva-sheet {
+        padding: var(--space-md);
+      }
+      .brand-title {
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Print & PDF Export Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      #login-view,
+      .app-header,
+      .no-print,
+      .png-preview-panel {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block;
+        border-top: 4px solid var(--primary);
+        border-bottom: 2px solid var(--on-surface);
+        padding-bottom: var(--space-sm);
+        margin-bottom: var(--space-md);
+      }
+      body[data-print-scope="frva"] .modul-only-section {
+        display: none !important;
+      }
+      .page-wrapper {
+        padding: 0;
+        max-width: 100%;
+        gap: var(--space-lg);
+      }
+      .frva-sheet {
+        border: 1px solid var(--on-surface);
+        padding: var(--space-md);
+      }
+      table, tr, .inset, .quiz-card {
+        break-inside: avoid;
+      }
+      input[type="text"],
+      input[type="date"],
+      select,
+      textarea {
+        border: 1px solid var(--outline-variant);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tab Login -->
+  <div id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="login-tab-bar">
+        <div class="login-tab-item">Tab Login</div>
+      </div>
+
+      <div style="margin-bottom: var(--space-lg);">
+        <span class="unit-tag">M.74SPS03.095.1</span>
+        <h2 style="margin-top: var(--space-sm); font-size: 1.45rem;">Modul Pembelajaran MKVA</h2>
+        <p class="field-hint" style="margin-top: var(--space-xs); margin-bottom: 0;">
+          Masukkan username dan password untuk mengakses Modul Pembelajaran dan Formulir FR.VA.
+        </p>
+      </div>
+
+      <div id="login-error" class="login-error" role="alert">
+        Username atau Password salah. Silakan periksa kembali.
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" autocomplete="username" placeholder="Masukkan username" required>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-lg);">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit" class="button" style="width: 100%; min-height: 44px; font-size: 0.9375rem;">
+          Masuk ke Modul MKVA
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Header with Print & Export Actions -->
+  <header class="app-header is-hidden" id="app-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="unit-tag">M.74SPS03.095.1</span>
+        <div class="brand-title">Modul MKVA — Validasi Asesmen</div>
+      </div>
+
+      <div class="header-actions">
+        <div class="scope-group">
+          <label for="export-scope">Cakupan Ekspor</label>
+          <select id="export-scope" class="scope-select" onchange="saveAllState()">
+            <option value="frva">Formulir FR.VA &amp; Temuan</option>
+            <option value="all">Seluruh Modul + FR.VA</option>
+          </select>
+        </div>
+        <button type="button" class="button button--secondary button--compact" onclick="handlePrint()" title="Cetak dokumen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="handleExportPDF()" title="Simpan ke format PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          PDF
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="handleExportWord()" title="Unduh dokumen Word (.doc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l1.5 5 2-4 2 4L15 13"/></svg>
+          Word
+        </button>
+        <button type="button" class="button button--compact" onclick="handleExportImage()" title="Ekspor Formulir FR.VA ke Gambar (.png)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Gambar
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="handleLogout()" title="Keluar ke Tab Login">
+          Keluar
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Navigasi Bagian Modul">
+      <a class="nav-link" href="#sec-ringkasan">Ringkasan</a>
+      <a class="nav-link" href="#sec-silabus">Silabus</a>
+      <a class="nav-link" href="#sec-pengetahuan">5W1H &amp; Materi</a>
+      <a class="nav-link" href="#sec-prinsip">Prinsip &amp; Aturan Bukti</a>
+      <a class="nav-link" href="#sec-form-bantu">Form Bantu 3 Periode</a>
+      <a class="nav-link" href="#sec-frva">Formulir FR.VA &amp; Skenario</a>
+      <a class="nav-link" href="#sec-plor">Kaidah PLOR</a>
+      <a class="nav-link" href="#sec-evaluasi">Evaluasi</a>
+      <a class="nav-link" href="#sec-lampiran">Lampiran</a>
+    </nav>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+      <span id="status-banner-text"></span>
+      <button type="button" class="button button--secondary button--compact" onclick="hideStatusBanner()">Tutup</button>
+    </div>
+  </header>
+
+  <div id="png-preview-panel" class="png-preview-panel no-print">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+      <div>
+        <strong>Pratinjau Gambar Formulir FR.VA (.png)</strong>
+        <div class="field-hint">Gambar resolusi tinggi telah dibuat dari isian Formulir FR.VA aktif.</div>
+      </div>
+      <div style="display:flex; gap:var(--space-xs);">
+        <button type="button" class="button button--compact" onclick="downloadGeneratedPng()">Unduh Ulang PNG</button>
+        <button type="button" class="button button--secondary button--compact" onclick="closePngPreview()">Tutup Pratinjau</button>
+      </div>
+    </div>
+    <img id="png-preview-img" alt="Pratinjau hasil ekspor gambar Formulir FR.VA">
+  </div>
+
+  <main class="page-wrapper is-hidden" id="main-content">
+
+    <!-- Print-only formal heading -->
+    <div class="print-only-header">
+      <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+        Pelatihan Berbasis Kompetensi — Unit Kompetensi M.74SPS03.095.1
+      </div>
+      <div style="font-size:1.25rem; font-weight:800; margin-top:4px;">
+        Memberikan Kontribusi dalam Validasi Asesmen (MKVA)
+      </div>
+      <div id="print-meta-line" style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:4px;"></div>
+    </div>
+
+    <!-- HERO / RINGKASAN UNIT -->
+    <section id="sec-ringkasan" class="modul-only-section">
+      <div class="index-header">
+        <span>Modul Pembelajaran Berbasis Kompetensi</span>
+        <span>Kode Unit: M.74SPS03.095.1</span>
+      </div>
+
+      <h1>Memberikan Kontribusi dalam Validasi Asesmen (MKVA)</h1>
+      <p class="lead-text">
+        Panduan lengkap teori, keterampilan, sikap kerja, formulir bantu tiga periode, kaidah penulisan temuan PLOR, dan lembar kerja interaktif FR.VA sesuai standar kompetensi nasional.
+      </p>
+
+      <div class="figures-grid">
+        <div class="inset">
+          <span class="figure-label">Capaian Unit</span>
+          <div class="figure-value">3 Periode</div>
+          <div class="figure-desc">Sebelum, Saat, dan Setelah Asesmen berlandaskan VATM &amp; VRFF.</div>
+        </div>
+        <div class="inset">
+          <span class="figure-label">Alokasi Waktu Silabus</span>
+          <div class="figure-value">10 JP</div>
+          <div class="figure-desc">@ 45 menit (EK 1: 3 JP, EK 2: 4 JP, EK 3: 3 JP).</div>
+        </div>
+        <div class="inset">
+          <span class="figure-label">Praktik LIK_1 (FR.VA)</span>
+          <div class="figure-value">255 Menit</div>
+          <div class="figure-desc">3 skenario kerja kolaboratif × 85 menit per periode.</div>
+        </div>
+        <div class="inset">
+          <span class="figure-label">Progres Pengisian Anda</span>
+          <div class="figure-value" id="progress-pct-text">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="progress-bar-fill"></div></div>
+          <div class="figure-desc" id="progress-detail-text">Checklist Form Bantu, FR.VA, dan Evaluasi Teori.</div>
+        </div>
+      </div>
+
+      <div class="inset inset--positive">
+        <strong>Aturan Baku Pengelompokan 8 Aspek Validasi Berdasarkan Periode:</strong>
+        <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem;">
+          <li><strong>Sebelum Asesmen:</strong> hanya memvalidasi aspek <strong>1 (Rencana Asesmen)</strong>, <strong>2 (Interpretasi Standar Kompetensi)</strong>, dan <strong>3 (Interpretasi Acuan Pembanding lainnya)</strong>.</li>
+          <li><strong>Saat Asesmen:</strong> hanya memvalidasi aspek <strong>4 (Proses Asesmen)</strong>, <strong>5 (Penyeleksian dan Penerapan Metode Asesmen)</strong>, dan <strong>6 (Penyeleksian dan Penerapan Perangkat Asesmen)</strong>.</li>
+          <li><strong>Setelah Asesmen:</strong> hanya memvalidasi aspek <strong>7 (Bukti-bukti yang Dikumpulkan)</strong> dan <strong>8 (Pengambilan Keputusan)</strong>.</li>
+        </ul>
+      </div>
+
+      <details style="margin-top: var(--space-md);">
+        <summary>Singkatan, Akronim, dan Daftar Formulir Asesmen Terkait</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Singkatan</th>
+                <th>Kepanjangan</th>
+                <th>Peran dalam Proses Asesmen &amp; Validasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>KKNI</strong></td><td>Kerangka Kualifikasi Nasional Indonesia</td><td>Kerangka penjenjangan kualifikasi kompetensi pendidikan, pelatihan kerja, dan pengalaman kerja.</td></tr>
+              <tr><td><strong>SKKNI / SKKK / SKKI</strong></td><td>Standar Kompetensi Kerja (Nasional / Khusus / Internasional)</td><td>Acuan pembanding utama dalam merencanakan aktivitas, perangkat, dan validasi asesmen.</td></tr>
+              <tr><td><strong>SOP</strong></td><td><em>Standard Operating Procedure</em></td><td>Prosedur standar pelaksanaan pekerjaan yang ditetapkan perusahaan atau industri.</td></tr>
+              <tr><td><strong>TUK</strong></td><td>Tempat Uji Kompetensi</td><td>Tempat kerja atau tempat lainnya yang memenuhi persyaratan pelaksanaan asesmen.</td></tr>
+              <tr><td><strong>KUK</strong></td><td>Kriteria Unjuk Kerja</td><td>Pernyataan evaluatif keterampilan, pengetahuan, dan sikap kerja dalam unit kompetensi.</td></tr>
+              <tr><td><strong>FR.APL.01 &amp; 02</strong></td><td>Formulir Pendaftaran &amp; Asesmen Mandiri</td><td>Dokumen verifikasi persyaratan dasar peserta dan kesiapan kompetensi mandiri asesi.</td></tr>
+              <tr><td><strong>FR.MAPA.01 &amp; 02</strong></td><td>Merencanakan Aktivitas dan Proses Asesmen (01 &amp; 02)</td><td>Perencanaan asesmen elemen 1–3 dan peta instrumen hasil pendekatan asesmen.</td></tr>
+              <tr><td><strong>FR.IA (01–11)</strong></td><td>Formulir Instrumen Asesmen</td><td>Perangkat pengumpulan bukti (Ceklis Observasi, Tugas Demonstrasi, Tanya Jawab, Portofolio, dll.).</td></tr>
+              <tr><td><strong>FR.AK (01–07)</strong></td><td>Formulir Pelaksanaan Asesmen</td><td>Persetujuan &amp; kerahasiaan (AK 01), Rekaman Asesmen (AK 02), Umpan Balik (AK 03), Banding (AK 04), Laporan (AK 05), Tinjauan (AK 06), Penyesuaian Wajar (AK 07).</td></tr>
+              <tr><td><strong>FR.VA</strong></td><td>Formulir Validasi Asesmen</td><td>Rekaman resmi persiapan, pelaksanaan tinjauan VATM/VRFF, temuan PLOR, dan rencana tindak lanjut.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 1: PENDAHULUAN & SILABUS -->
+    <section id="sec-silabus" class="modul-only-section">
+      <div class="section-head">
+        <span class="step-badge">01</span>
+        <div>
+          <span class="section-kicker">Bagian A, B, dan C</span>
+          <h2>Pendahuluan, Panduan Modul, dan Silabus Kompetensi</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            Pembelajaran berbasis kompetensi (<em>Competence Based Training</em>) memadukan penguasaan teori (<em>knowledge</em>), pengalaman praktik (<em>skill</em>), dan perilaku kerja (<em>attitude</em>) yang mengacu pada SKKNI, SKKK, atau SKKI. Modul ini diformulasikan sebagai rujukan Buku Materi dan Buku Asesmen agar peserta pelatihan dan master asesor dapat menjalankan proses validasi secara konsisten, baik secara luring maupun daring.
+          </p>
+          <p>
+            Master asesor menstimulasi pembelajaran melalui persiapan, diskusi kelas, investigasi dokumen, analisis berpasangan, presentasi, dan praktik langsung menggunakan <strong>Lembar Instruksi Kerja (LIK) FR.VA</strong>. Evaluasi pencapaian kompetensi mencakup penilaian tertulis, wawancara, demonstrasi praktik, dan verifikasi produk rekaman validasi.
+          </p>
+        </div>
+        <div class="inset">
+          <h4>Struktur Modul Pembelajaran</h4>
+          <ol style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+            <li><strong>Pengetahuan:</strong> Pendekatan 5W1H, Elemen 1–3, Prinsip Asesmen &amp; Aturan Bukti, Kaidah PLOR.</li>
+            <li><strong>Keterampilan &amp; Sikap:</strong> Lembar Instruksi Kerja_1 (FR.VA) untuk 3 periode validasi.</li>
+            <li><strong>Evaluasi:</strong> Evaluasi teori dan lembar cek observasi/hasil praktik.</li>
+            <li><strong>Lampiran:</strong> Kamus istilah, referensi, unit kompetensi lengkap, daftar penyusun.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="table-bordered">
+          <thead>
+            <tr>
+              <th>Elemen Kompetensi</th>
+              <th>Kriteria Unjuk Kerja (KUK)</th>
+              <th>Indikator Unjuk Kerja (IUK) &amp; Materi Pokok</th>
+              <th>Durasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Menyiapkan proses validasi</strong></td>
+              <td>
+                1.1 Tujuan, fokus, dan konteks validasi dikonfirmasi dan didiskusikan dengan orang yang relevan.<br>
+                1.2 Pendekatan validasi didiskusikan dan disepakati bersama.<br>
+                1.3 Acuan pembanding yang relevan dianalisis dan bukti-bukti yang dibutuhkan disepakati bersama.<br>
+                1.4 Setiap dokumen terkait yang relevan diidentifikasi dan disepakati.
+              </td>
+              <td>
+                Pengertian &amp; aspek kritis validasi; Validasi sebelum, saat, setelah asesmen; Tujuan &amp; fokus; Konteks; Pendekatan; Pihak relevan; Acuan pembanding; Bukti dibutuhkan; Dokumen terkait proses validasi.
+              </td>
+              <td><strong>3 JP</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Memberikan kontribusi dalam proses validasi</strong></td>
+              <td>
+                2.1 Partisipasi aktif dalam sesi dan kegiatan validasi didemonstrasikan dengan komunikasi yang sesuai.<br>
+                2.2 Partisipasi meninjau, membandingkan, dan mengevaluasi proses, rencana, interpretasi standar/acuan, penyeleksian metode &amp; perangkat, bukti, serta pengambilan keputusan.<br>
+                2.3 Tinjauan, perbandingan, dan evaluasi sesuai prinsip asesmen dan aturan bukti.<br>
+                2.4 Semua dokumen diperiksa keakuratan dan keterkinian versinya.
+              </td>
+              <td>
+                Keterampilan komunikasi saat validasi; Partisipasi meninjau, membandingkan, mengevaluasi; Penerapan prinsip asesmen (VRFF) &amp; aturan bukti (VATM); Pemeriksaan keakuratan dan keterkinian versi dokumen.
+              </td>
+              <td><strong>4 JP</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3. Memberikan kontribusi untuk hasil validasi</strong></td>
+              <td>
+                3.1 Temuan validasi didiskusikan, dianalisis, dan disepakati bersama untuk perbaikan kualitas.<br>
+                3.2 Rekomendasi untuk meningkatkan praktik asesmen didiskusikan, disepakati, dan dicatat.<br>
+                3.3 Perubahan terhadap praktik pelaksanaan asesmen diimplementasikan sesuai peran dan tanggung jawab.
+              </td>
+              <td>
+                Analisis temuan validasi (PLOR &amp; Sebab-Akibat); Rekomendasi perbaikan praktik asesmen; Implementasi tindak lanjut perubahan secara logis dan jelas.
+              </td>
+              <td><strong>3 JP</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PENGETAHUAN INTI (5W1H & ELEMEN 1-2) -->
+    <section id="sec-pengetahuan" class="modul-only-section">
+      <div class="section-head">
+        <span class="step-badge">02</span>
+        <div>
+          <span class="section-kicker">Bagian D — Pengetahuan</span>
+          <h2>Konsep 5W1H, Alur Validasi, dan Pengelompokan 3 Periode</h2>
+        </div>
+      </div>
+
+      <p>
+        Validasi adalah proses kolaboratif yang melibatkan para asesor untuk meninjau, membandingkan, dan mengevaluasi proses serta hasil asesmen terhadap unit kompetensi acuan. Pendekatan interogatif berulang <strong>5W1H</strong> memastikan seluruh dimensi validasi teridentifikasi sebelum sesi dimulai.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">Dimensi</th>
+              <th>Penjabaran dalam Memberikan Kontribusi pada Validasi Asesmen (MKVA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>What?</strong></td><td>Proses melibatkan asesor yang bekerja sama untuk meninjau, membandingkan, dan mengevaluasi proses serta hasil asesmen (metode/perangkat, bukti yang dikumpulkan, dan interpretasi bukti keputusan asesmen) terkait unit kompetensi acuan.</td></tr>
+            <tr><td><strong>Why?</strong></td><td>Memastikan asesmen dilaksanakan dengan memenuhi <strong>prinsip asesmen</strong> (Valid, Reliabel, Fleksibel, Adil) dan <strong>aturan bukti</strong> (Valid, Asli, Terkini, Memadai).</td></tr>
+            <tr><td><strong>Where?</strong></td><td>Lembaga Sertifikasi Profesi (LSP), Lembaga Pendidikan, Lembaga Pelatihan, Institusi, dan Industri.</td></tr>
+            <tr><td><strong>When?</strong></td><td>Dilaksanakan pada tiga periode: <strong>Sebelum Asesmen</strong>, <strong>Saat Asesmen</strong>, dan <strong>Setelah Asesmen</strong> (minimal 1 tahun sekali atau saat ada perubahan regulasi/acuan pembanding).</td></tr>
+            <tr><td><strong>Who?</strong></td><td>Asesor kompetensi (wajib ada), Master asesor, Master trainer, dosen, guru, evaluator program, Pengurus LSP, Ahli dari Industri, serta pihak relevan lainnya.</td></tr>
+            <tr><td><strong>How?</strong></td><td>Melalui 3 tahapan berurutan: (1) Menyiapkan proses validasi, (2) Memberikan kontribusi dalam proses validasi, dan (3) Memberikan kontribusi untuk hasil validasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline SVG Diagram Alur MKVA -->
+      <div class="diagram-box">
+        <span class="figure-label">Alur Tahapan Memberikan Kontribusi dalam Validasi Asesmen</span>
+        <svg viewBox="0 0 960 190" role="img" aria-label="Diagram alur 3 tahap validasi asesmen" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="16" width="290" height="156" fill="#f3f2f1" stroke="#162e51" stroke-width="2"/>
+          <rect x="10" y="16" width="290" height="32" fill="#162e51"/>
+          <text x="24" y="37" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="13" font-weight="800">1. MENYIAPKAN PROSES VALIDASI</text>
+          <text x="24" y="70" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Konfirmasi tujuan, fokus &amp; konteks</text>
+          <text x="24" y="92" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Sepakati pendekatan &amp; pihak relevan</text>
+          <text x="24" y="114" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Analisis acuan pembanding &amp; bukti</text>
+          <text x="24" y="136" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Identifikasi dokumen terkait</text>
+
+          <line x1="302" y1="94" x2="330" y2="94" stroke="#1a569e" stroke-width="3"/>
+          <polygon points="330,87 344,94 330,101" fill="#1a569e"/>
+
+          <rect x="346" y="16" width="290" height="156" fill="#f3f2f1" stroke="#1a569e" stroke-width="2"/>
+          <rect x="346" y="16" width="290" height="32" fill="#1a569e"/>
+          <text x="360" y="37" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="13" font-weight="800">2. KONTRIBUSI DALAM PROSES</text>
+          <text x="360" y="70" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Komunikasi proaktif &amp; active listening</text>
+          <text x="360" y="92" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Meninjau, membandingkan, mengevaluasi</text>
+          <text x="360" y="114" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Terapkan prinsip asesmen &amp; aturan bukti</text>
+          <text x="360" y="136" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Cek keakuratan &amp; keterkinian versi</text>
+
+          <line x1="638" y1="94" x2="666" y2="94" stroke="#1a569e" stroke-width="3"/>
+          <polygon points="666,87 680,94 666,101" fill="#1a569e"/>
+
+          <rect x="682" y="16" width="268" height="156" fill="#f3f2f1" stroke="#00703c" stroke-width="2"/>
+          <rect x="682" y="16" width="268" height="32" fill="#00703c"/>
+          <text x="696" y="37" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="13" font-weight="800">3. KONTRIBUSI HASIL VALIDASI</text>
+          <text x="696" y="70" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Analisis temuan validasi (PLOR)</text>
+          <text x="696" y="92" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Sepakati &amp; catat rekomendasi</text>
+          <text x="696" y="114" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Susun rencana tindak lanjut</text>
+          <text x="696" y="136" fill="#0b0c0c" font-family="Public Sans, sans-serif" font-size="12">• Implementasi perbaikan praktik</text>
+        </svg>
+      </div>
+
+      <h3>Matriks Baku: Aspek Kegiatan Validasi Menurut 3 Periode</h3>
+      <p>
+        Modul BNSP memetakan 8 aspek validasi ke dalam tiga periode waktu yang berbeda. Pada setiap sesi validasi, validator berfokus tepat pada aspek yang menjadi cakupan periodenya beserta dokumen bahan yang relevan.
+      </p>
+
+      <div class="table-scroll">
+        <table class="table-bordered">
+          <thead>
+            <tr>
+              <th class="num-col">No</th>
+              <th>Aspek Dalam Kegiatan Validasi</th>
+              <th style="text-align:center;">Sebelum Asesmen</th>
+              <th style="text-align:center;">Saat Asesmen</th>
+              <th style="text-align:center;">Setelah Asesmen</th>
+              <th>Bahan &amp; Dokumen Acuan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-col">1</td>
+              <td><strong>Rencana Asesmen</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>FR.MAPA.01, FR.MAPA.02, Instrumen Asesmen FR.IA 01 s.d. IA 11.</td>
+            </tr>
+            <tr>
+              <td class="num-col">2</td>
+              <td><strong>Interpretasi Standar Kompetensi</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>SKKNI / SKKK / SKKI dan Skema Sertifikasi yang berlaku.</td>
+            </tr>
+            <tr>
+              <td class="num-col">3</td>
+              <td><strong>Interpretasi Acuan Pembanding lainnya</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>SOP Teknis, Manual Instruction / Book Manual, Standar Kinerja, Kurikulum, Standar Produk.</td>
+            </tr>
+            <tr>
+              <td class="num-col">4</td>
+              <td><strong>Proses Asesmen</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>SOP Melayani Sertifikasi, SOP Melaksanakan Asesmen, FR.APL.01/02, FR.AK, FR.MAPA.01.</td>
+            </tr>
+            <tr>
+              <td class="num-col">5</td>
+              <td><strong>Penyeleksian dan Penerapan Metode Asesmen</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>SOP Melaksanakan Asesmen, FR.MAPA.01, Form Perangkat Asesmen yang digunakan.</td>
+            </tr>
+            <tr>
+              <td class="num-col">6</td>
+              <td><strong>Penyeleksian dan Penerapan Perangkat Asesmen</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td>SOP Melaksanakan Asesmen, FR.MAPA.01, Form Perangkat Asesmen (FR.IA) yang digunakan.</td>
+            </tr>
+            <tr>
+              <td class="num-col">7</td>
+              <td><strong>Bukti-bukti yang Dikumpulkan</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td>SOP Melaksanakan Asesmen, Rekaman instrumen asesmen yang digunakan (FR.IA).</td>
+            </tr>
+            <tr>
+              <td class="num-col">8</td>
+              <td><strong>Pengambilan Keputusan</strong></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--muted">—</span></td>
+              <td style="text-align:center;"><span class="status-tag status-tag--positive">Divalidasi</span></td>
+              <td>SOP Melaksanakan Asesmen, Rekaman instrumen asesmen, Rekaman Keputusan Asesmen (FR.AK.02).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="inset">
+          <h4>Komponen Persiapan (Elemen 1)</h4>
+          <p style="font-size:0.9375rem; margin-bottom:var(--space-xs);">
+            <strong>Aspek Kritis Validasi:</strong> (1) Proses asesmen, (2) Metode dan perangkat asesmen, (3) Bukti-bukti yang dikumpulkan, dan (4) Keputusan asesmen.
+          </p>
+          <p style="font-size:0.9375rem; margin-bottom:var(--space-xs);">
+            <strong>3 Jenis Bukti:</strong> Bukti Langsung (observasi kerja nyata/simulasi), Bukti Tidak Langsung (portofolio, logbook, kajian produk, laporan pihak ketiga), dan Bukti Tambahan (pertanyaan lisan/tulis/wawancara).
+          </p>
+          <p style="font-size:0.9375rem; margin-bottom:0;">
+            <strong>Acuan Pembanding:</strong> Skema Sertifikasi (cek syarat dasar APL 01), Standar Kompetensi (cek rencana &amp; perangkat), dan Standar Industri (SOP/Manual/Standar Kinerja untuk kontekstualisasi).
+          </p>
+        </div>
+
+        <div class="inset">
+          <h4>Komunikasi &amp; Mekanisme Validasi (Elemen 2)</h4>
+          <p style="font-size:0.9375rem; margin-bottom:var(--space-xs);">
+            <strong>4 Kiat Komunikasi Efektif:</strong> (1) Rencanakan dan persiapkan catatan awal sebelum pertemuan, (2) Beri semangat peserta dengan bahasa tubuh positif &amp; <em>active listening</em>, (3) Dukung perwakilan industri yang mungkin baru mengenal sistem LSP, (4) Gunakan teknologi digital konferensi secara kompeten.
+          </p>
+          <p style="font-size:0.9375rem; margin-bottom:0;">
+            <strong>Tiga Langkah Inti di Sesi Validasi:</strong> <em>Meninjau</em> bahan terhadap kesepakatan tim → <em>Membandingkan</em> terhadap acuan pembanding (Ada/Tidak, Sesuai/Tidak) → <em>Mengevaluasi</em> pemenuhan Prinsip Asesmen &amp; Aturan Bukti, serta memeriksa <strong>keakuratan dan keterkinian versi dokumen</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINSIP ASESMEN & ATURAN BUKTI -->
+    <section id="sec-prinsip" class="modul-only-section">
+      <div class="section-head">
+        <span class="step-badge">02B</span>
+        <div>
+          <span class="section-kicker">Landasan Evaluasi Validasi</span>
+          <h2>Prinsip Asesmen (VRFF) dan Aturan Bukti (VATM)</h2>
+        </div>
+      </div>
+
+      <p>
+        Setiap catatan perbandingan pada sesi validasi dievaluasi terhadap dua pilar utama sistem sertifikasi kompetensi: empat Prinsip Asesmen dan empat Aturan Bukti.
+      </p>
+
+      <h3>Tabel Prinsip Asesmen (Valid, Reliabel, Fleksibel, Adil)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:130px;">Prinsip</th>
+              <th>Penjelasan</th>
+              <th>Strategi Validator (Meninjau, Membandingkan, Mengevaluasi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Valid (V)</strong></td>
+              <td>Asesmen valid ketika proses diketahui dan menilai apa yang diklaimnya untuk dinilai.</td>
+              <td>Memastikan rencana asesmen merupakan hasil interpretasi acuan pembanding; berkonsultasi dengan industri agar perangkat sesuai praktik kerja terkini.</td>
+            </tr>
+            <tr>
+              <td><strong>Reliabel (R)</strong></td>
+              <td>Metode dan prosedur memastikan unit kompetensi diinterpretasikan dan diterapkan secara konsisten oleh berbagai asesor dan konteks.</td>
+              <td>Mengevaluasi apakah pelaksanaan asesmen menghasilkan bukti berkualitas secara konsisten dan instruksi instrumen tidak menimbulkan multi-tafsir.</td>
+            </tr>
+            <tr>
+              <td><strong>Fleksibel (F)</strong></td>
+              <td>Metode pengumpulan bukti mencerminkan kebutuhan dan keadaan individu asesi serta mendukung pengakuan kompetensi yang didemonstrasikan.</td>
+              <td>Memastikan perangkat dapat diterapkan di berbagai konteks: daring (on-line), tempat kerja nyata, simulasi, belajar kelompok, maupun pengakuan pembelajaran lampau (RPL).</td>
+            </tr>
+            <tr>
+              <td><strong>Adil / Fairness (F)</strong></td>
+              <td>Sistem dan proses asesmen tidak merugikan atau mendiskriminasi siapapun yang memenuhi syarat, termasuk menyediakan penyesuaian yang wajar.</td>
+              <td>Memeriksa kejelasan komunikasi proses &amp; kriteria kepada asesi, persetujuan asesmen, hak banding (FR.AK.04), umpan balik, serta penyesuaian wajar (FR.AK.07, juru bahasa/alat bantu).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Tabel Aturan Bukti (Valid, Asli, Terkini, Memadai)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:130px;">Aturan Bukti</th>
+              <th>Penjelasan</th>
+              <th>Strategi Validator (Meninjau, Membandingkan, Mengevaluasi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Valid (V)</strong></td>
+              <td>Seluruh aktivitas asesmen mengacu kepada acuan pembanding (<em>benchmark</em>) dan menilai apa yang dipersyaratkan standar.</td>
+              <td>Memeriksa kesesuaian bukti yang akan atau sudah dikumpulkan terhadap kriteria standar kompetensi dan acuan pembanding relevan lainnya.</td>
+            </tr>
+            <tr>
+              <td><strong>Asli / Otentik (A)</strong></td>
+              <td>Bukti yang disajikan adalah hasil pekerjaan asesi itu sendiri dan dokumen pendukungnya asli.</td>
+              <td>Mengevaluasi apakah metode dan perangkat asesmen mampu memverifikasi keaslian kinerja dan dokumen asesi tanpa rekayasa.</td>
+            </tr>
+            <tr>
+              <td><strong>Terkini (T)</strong></td>
+              <td>Usia bukti berasal dari masa sekarang atau masa lalu yang sangat baru sehingga menunjukkan kompetensi masih mutakhir.</td>
+              <td>Memeriksa pemenuhan syarat masa berlaku bukti yang ditetapkan LSP atau ahli materi (misalnya sertifikat asesor kompetensi berlaku 3 tahun), standar industri, dan regulasi terbaru.</td>
+            </tr>
+            <tr>
+              <td><strong>Memadai (M)</strong></td>
+              <td>Bukti kompetensi didemonstrasikan berulang kali pada seluruh aspek unit kompetensi, dimensi kompetensi, pengetahuan, keterampilan, dan sikap.</td>
+              <td>Memastikan perangkat menggunakan lebih dari satu sumber bukti (termasuk laporan pihak ketiga bila diperlukan) sehingga cukup mendukung keputusan K/BK.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FORM BANTU VALIDASI 3 PERIODE -->
+    <section id="sec-form-bantu">
+      <div class="section-head">
+        <span class="step-badge">03</span>
+        <div>
+          <span class="section-kicker">Instrumen Pendukung Pemeriksaan</span>
+          <h2>Form Bantu Validasi: Sebelum, Saat, dan Setelah Asesmen</h2>
+        </div>
+      </div>
+
+      <p>
+        Gunakan Form Bantu berikut selama sesi meninjau, membandingkan, dan mengevaluasi. Hasil evaluasi pada Form Bantu menjadi dasar penandaan <strong>(V)</strong> atau <strong>(X)</strong> serta penulisan temuan PLOR pada <strong>Formulir FR.VA</strong>.
+      </p>
+
+      <div class="period-bar no-print">
+        <button type="button" class="tab-btn is-active" id="btn-fb-sebelum" onclick="switchFormBantu('sebelum')">
+          1. Sebelum Asesmen (Aspek 1–3)
+          <span class="status-tag" id="badge-fb-sebelum">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" id="btn-fb-saat" onclick="switchFormBantu('saat')">
+          2. Saat Asesmen (Aspek 4–6)
+          <span class="status-tag" id="badge-fb-saat">0/16</span>
+        </button>
+        <button type="button" class="tab-btn" id="btn-fb-setelah" onclick="switchFormBantu('setelah')">
+          3. Setelah Asesmen (Aspek 7–8)
+          <span class="status-tag" id="badge-fb-setelah">0/16</span>
+        </button>
+      </div>
+
+      <div class="inset" id="fb-summary-bar" style="margin-bottom: var(--space-md);">
+        <span class="figure-label">Ringkasan Pemeriksaan Form Bantu Aktif</span>
+        <div id="fb-summary-text" style="font-weight:700;">Pilih Ya / Tidak atau V / X pada daftar periksa di bawah. Item bernilai Tidak (X) dapat langsung dikirim menjadi draf temuan PLOR.</div>
+      </div>
+
+      <!-- Panel Form Bantu Sebelum Asesmen -->
+      <div id="fb-panel-sebelum"></div>
+
+      <!-- Panel Form Bantu Saat Asesmen -->
+      <div id="fb-panel-saat" style="display:none;"></div>
+
+      <!-- Panel Form Bantu Setelah Asesmen -->
+      <div id="fb-panel-setelah" style="display:none;"></div>
+    </section>
+
+    <!-- SECTION 4: FORMULIR FR.VA INTERAKTIF & SKENARIO PRAKTIK -->
+    <section id="sec-frva">
+      <div class="section-head">
+        <span class="step-badge">04</span>
+        <div>
+          <span class="section-kicker">Bagian E — Lembar Instruksi Kerja (LIK_1)</span>
+          <h2>Formulir FR.VA &amp; Simulasi 3 Skenario Validasi (255 Menit)</h2>
+        </div>
+      </div>
+
+      <p>
+        Dalam praktik LIK_1 (kelompok minimal 2 orang), setiap peserta menyelesaikan tiga skenario validasi masing-masing 85 menit (total 255 menit) menggunakan formulir <strong>FR.VA</strong>. Pilih skenario di bawah untuk memuat contoh terisi sesuai aturan baku aspek tiap periode, atau isi formulir secara mandiri.
+      </p>
+
+      <div class="period-bar no-print">
+        <button type="button" class="button button--secondary button--compact" onclick="loadScenario('sebelum')">
+          Muat Skenario 1: Sebelum Asesmen (Aspek 1–3)
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="loadScenario('saat')">
+          Muat Skenario 2: Saat Asesmen (Aspek 4–6)
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="loadScenario('setelah')">
+          Muat Skenario 3: Setelah Asesmen (Aspek 7–8)
+        </button>
+        <button type="button" class="button button--secondary button--compact" id="btn-reset-frva" onclick="resetFrvaForm(this)">
+          Kosongkan FR.VA
+        </button>
+      </div>
+
+      <div id="frva-period-rule-banner" class="inset inset--positive" style="margin-bottom: var(--space-lg);">
+        <strong>Aturan Baku Periode Aktif:</strong>
+        <span id="frva-period-rule-text">Periode Sebelum Asesmen aktif — hanya Aspek 1, 2, dan 3 yang dicentang/divalidasi.</span>
+      </div>
+
+      <!-- Formulir FR.VA -->
+      <div class="frva-sheet" id="frva-printable-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--space-sm); border-bottom:2px solid var(--on-surface); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <div style="font-size:var(--label-size); font-weight:700; text-transform:uppercase; color:var(--on-surface-variant);">Lembar Instruksi Kerja — Formulir Validasi Asesmen</div>
+            <h3 style="margin-top:2px;">FR.VA — MEMBERIKAN KONTRIBUSI DALAM VALIDASI ASESMEN</h3>
+          </div>
+          <span class="status-tag" id="frva-active-period-badge">PERIODE: SEBELUM ASESMEN</span>
+        </div>
+
+        <!-- Identitas FR.VA -->
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="va-tanggal">Hari / Tanggal</label>
+            <input type="date" id="va-tanggal" onchange="saveAllState()">
+          </div>
+          <div class="field-group">
+            <label for="va-tempat">Tempat / TUK</label>
+            <input type="text" id="va-tempat" placeholder="Contoh: TUK Sewaktu LSP / Ruang Rapat 1" oninput="saveAllState()">
+          </div>
+          <div class="field-group">
+            <label for="va-nama-skema">Nama Skema Sertifikasi</label>
+            <input type="text" id="va-nama-skema" placeholder="Contoh: Okupasi Asesor Kompetensi / Skema KKNI" oninput="saveAllState()">
+          </div>
+          <div class="field-group">
+            <label for="va-nomor-skema">Nomor Skema</label>
+            <input type="text" id="va-nomor-skema" placeholder="Contoh: SKM/BNSP/2023/001" oninput="saveAllState()">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="va-tim">Tim Validasi (minimal 2 orang)</label>
+            <textarea id="va-tim" placeholder="1. Ketua Tim / Lead Asesor&#10;2. Asesor Kompetensi&#10;3. Tenaga Ahli / Perwakilan Industri" oninput="saveAllState()"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Periode Validasi (Menentukan Aspek 1–3, 4–6, atau 7–8)</label>
+            <div class="check-list" style="border:2px solid var(--outline); padding:var(--space-sm);">
+              <label class="check-item">
+                <input type="radio" name="va-periode" id="va-periode-sebelum" value="sebelum" checked onchange="setVaPeriod('sebelum')">
+                <span><strong>Sebelum Asesmen</strong> (Hanya Aspek 1, 2, 3)</span>
+              </label>
+              <label class="check-item">
+                <input type="radio" name="va-periode" id="va-periode-saat" value="saat" onchange="setVaPeriod('saat')">
+                <span><strong>Pada Saat Asesmen</strong> (Hanya Aspek 4, 5, 6)</span>
+              </label>
+              <label class="check-item">
+                <input type="radio" name="va-periode" id="va-periode-setelah" value="setelah" onchange="setVaPeriod('setelah')">
+                <span><strong>Setelah Asesmen</strong> (Hanya Aspek 7, 8)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- FR.VA BAGIAN 1 -->
+        <div class="frva-block-title">1. Menyiapkan Proses Validasi</div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));">
+          <div class="field-group">
+            <label>Tujuan dan Fokus Validasi</label>
+            <div class="check-list" id="va-tujuan-list"></div>
+          </div>
+          <div class="field-group">
+            <label>Konteks Validasi</label>
+            <div class="check-list" id="va-konteks-list"></div>
+          </div>
+          <div class="field-group">
+            <label>Pendekatan Validasi</label>
+            <div class="check-list" id="va-pendekatan-list"></div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <label for="va-hasil-diskusi">Hasil Konfirmasi / Diskusi (Tujuan, Fokus, dan Konteks Validasi)</label>
+          <textarea id="va-hasil-diskusi" placeholder="Tuliskan kesepakatan tim validasi mengenai tujuan, fokus, konteks, dan pendekatan yang dipilih..." oninput="saveAllState()"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Orang yang Relevan &amp; Nama</label>
+            <div id="va-pihak-list" class="check-list"></div>
+          </div>
+          <div class="field-group">
+            <label>Acuan Pembanding</label>
+            <div id="va-acuan-list" class="check-list" style="margin-bottom: var(--space-md);"></div>
+            <label>Dokumen Terkait dan Bahan-Bahan</label>
+            <div id="va-dokumen-list" class="check-list"></div>
+          </div>
+        </div>
+
+        <!-- FR.VA BAGIAN 2 -->
+        <div class="frva-block-title">2. Memberikan Kontribusi dalam Proses Validasi</div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
+            <strong>Keterampilan Komunikasi yang Digunakan:</strong>
+            <label class="check-item"><input type="checkbox" id="va-kom-proaktif" checked onchange="saveAllState()"><span>Pro Aktif</span></label>
+            <label class="check-item"><input type="checkbox" id="va-kom-listening" checked onchange="saveAllState()"><span>Active Listening</span></label>
+            <label class="check-item"><input type="checkbox" id="va-kom-lainnya" onchange="saveAllState()"><span>Komunikasi Digital / Konfirmasi Tertulis</span></label>
+          </div>
+          <div class="no-print" style="display:flex; gap:var(--space-xs);">
+            <button type="button" class="button button--secondary button--compact" onclick="markActiveAspectsAllValid()">Tandai Semua Aspek Aktif Memenuhi (✓)</button>
+          </div>
+        </div>
+
+        <p class="field-hint" style="margin-bottom:var(--space-sm);">
+          Klik sel pada baris aspek yang aktif untuk mengganti tanda: <strong>☐</strong> (belum dinilai) → <strong>✓</strong> (memenuhi prinsip/aturan) → <strong>✗</strong> (tidak terpenuhi / temuan). Baris aspek di luar periode aktif otomatis terkunci sesuai aturan baku.
+        </p>
+
+        <div class="table-scroll">
+          <table class="table-bordered" id="frva-matrix-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="num-col">No.</th>
+                <th rowspan="2">Aspek Dalam Kegiatan Validasi<br><span style="font-weight:400; font-size:0.8rem;">(Meninjau, Membandingkan, Mengevaluasi)</span></th>
+                <th rowspan="2" style="width:140px;">Cakupan Periode</th>
+                <th colspan="4" style="text-align:center;">Aturan Bukti</th>
+                <th colspan="4" style="text-align:center;">Prinsip Asesmen</th>
+              </tr>
+              <tr>
+                <th style="text-align:center; width:50px;" title="Valid">V</th>
+                <th style="text-align:center; width:50px;" title="Asli">A</th>
+                <th style="text-align:center; width:50px;" title="Terkini">T</th>
+                <th style="text-align:center; width:50px;" title="Memadai">M</th>
+                <th style="text-align:center; width:50px;" title="Valid">V</th>
+                <th style="text-align:center; width:50px;" title="Reliabel">R</th>
+                <th style="text-align:center; width:50px;" title="Fleksibel">F</th>
+                <th style="text-align:center; width:50px;" title="Adil / Fairness">F</th>
+              </tr>
+            </thead>
+            <tbody id="frva-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <!-- FR.VA BAGIAN 3 -->
+        <div class="frva-block-title">3. Memberikan Kontribusi untuk Hasil Validasi / Asesmen</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <strong>Temuan Validasi (Kaidah PLOR) &amp; Rekomendasi Meningkatkan Praktik Asesmen</strong>
+          <button type="button" class="button button--secondary button--compact no-print" onclick="addFindingRow()">+ Tambah Baris Temuan</button>
+        </div>
+        <div class="table-scroll">
+          <table class="table-bordered">
+            <thead>
+              <tr>
+                <th class="num-col">No</th>
+                <th>Temuan Validasi (Problem, Lokasi, Objektif Evidence, Referensi)</th>
+                <th>Rekomendasi untuk Meningkatkan Praktik Asesmen</th>
+                <th class="no-print" style="width:70px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="va-findings-body"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-lg); margin-bottom:var(--space-xs);">
+          <strong>Rencana Implementasi Perubahan / Perbaikan Pelaksanaan Asesmen</strong>
+          <button type="button" class="button button--secondary button--compact no-print" onclick="addImplRow()">+ Tambah Baris Rencana</button>
+        </div>
+        <p class="field-hint">LSP menerapkan perubahan rekomendasi minimal 1 tahun sekali atau sesuai kebutuhan dengan sampling minimal 1 asesi per 1 skema.</p>
+        <div class="table-scroll">
+          <table class="table-bordered">
+            <thead>
+              <tr>
+                <th class="num-col">No</th>
+                <th>Kegiatan Perbaikan Sesuai Rekomendasi</th>
+                <th style="width:170px;">Waktu Penyelesaian</th>
+                <th style="width:190px;">Penanggung Jawab</th>
+                <th class="no-print" style="width:70px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="va-impl-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Penilaian Praktik LIK_1 -->
+      <details style="margin-top: var(--space-lg);">
+        <summary>Lembar Penilaian Praktik LIK_1 (Cek Observasi Prosedur &amp; Cek Hasil)</summary>
+        <div class="table-scroll">
+          <table class="table-bordered">
+            <thead>
+              <tr>
+                <th>Prosedur / Langkah Kerja Praktik</th>
+                <th style="width:130px; text-align:center;">Status (K / BK)</th>
+              </tr>
+            </thead>
+            <tbody id="lik-checklist-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 5: KAIDAH PLOR & GENERATOR TEMUAN -->
+    <section id="sec-plor">
+      <div class="section-head">
+        <span class="step-badge">05</span>
+        <div>
+          <span class="section-kicker">Bagian D.3 — Kontribusi Hasil Validasi</span>
+          <h2>Kaidah Penulisan Temuan PLOR, Sebab–Akibat, dan Penyusun Rekomendasi</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            Diskusi pasca-validasi harus berjalan objektif dengan berfokus pada fakta, bukti, dan dampak terhadap mutu asesmen — bukan emosi atau opini pribadi. Pertanyaan objektif meliputi: apakah perubahan meningkatkan validitas tugas, bagaimana prinsip/aturan bukti terpenuhi, apakah perubahan sesuai standar industri dan kerangka kerja nasional, serta apakah ada perbedaan pendapat ekstrem.
+          </p>
+          <p>
+            Temuan validasi dapat dituliskan menggunakan kaidah <strong>PLOR</strong> atau pola <strong>Sebab–Akibat</strong>:
+          </p>
+          <ul style="padding-left:1.25rem; margin-bottom:var(--space-md);">
+            <li><strong>P (Problem):</strong> Aspek yang divalidasi serta unsur VATM atau VRFF yang belum dipenuhi.</li>
+            <li><strong>L (Lokasi):</strong> Lokasi dokumen atau bagian spesifik tempat ketidaksesuaian ditemukan.</li>
+            <li><strong>O (Objektif Evidence):</strong> Bukti objektif berkualitas atas ketidaksesuaian yang dimaksud.</li>
+            <li><strong>R (Referensi):</strong> Sumber acuan pembanding (Unit kompetensi, SKKNI, Skema, atau SOP) yang dilanggar.</li>
+          </ul>
+        </div>
+        <div class="inset">
+          <h4>Pola Alternatif: Sebab – Akibat</h4>
+          <p style="font-size:0.9375rem; margin-bottom:var(--space-xs);">
+            <strong>Sebab:</strong> Merujuk pada ketidaksesuaian yang ditemukan berdasarkan acuan pembanding validasi yang ditetapkan.
+          </p>
+          <p style="font-size:0.9375rem; margin-bottom:var(--space-xs);">
+            <strong>Akibat:</strong> Merujuk pada aspek validasi dan dampak pemenuhan terhadap VATM / VRFF.
+          </p>
+          <p style="font-size:0.9375rem; margin-bottom:0;">
+            <strong>Rekomendasi:</strong> Perbaikan konkret pada rencana, perangkat, proses, rekaman, atau pengembangan profesi asesor.
+          </p>
+        </div>
+      </div>
+
+      <h3>Tiga Contoh Penulisan Temuan PLOR Resmi dalam Modul</h3>
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="inset">
+          <span class="status-tag">Contoh 1 — Sebelum Asesmen (Aspek 1)</span>
+          <p style="font-size:0.9rem; margin-top:var(--space-sm); margin-bottom:var(--space-xs);">
+            <strong>P:</strong> Validitas rencana asesmen belum bisa dipastikan.<br>
+            <strong>L:</strong> FR.MAPA-01 elemen 2.<br>
+            <strong>O:</strong> Belum menginterpretasikan seluruh unit kompetensi pada kelompok pekerjaan / skema sertifikasi.<br>
+            <strong>R:</strong> Unit kompetensi M.74SPS03.088.2.
+          </p>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin-bottom:0;">
+            <em>Kalimat FR.VA:</em> "Validitas rencana asesmen belum bisa dipastikan, terbukti pada FR MAPA-01 elemen 2 belum menginterpretasikan seluruh unit kompetensi pada kelompok pekerjaan/skema sertifikasi, sehingga tidak sesuai dengan unit kompetensi M.74SPS03.088.2, Merencanakan Aktivitas dan Proses Asesmen."
+          </p>
+        </div>
+
+        <div class="inset">
+          <span class="status-tag">Contoh 2 — Saat Asesmen (Aspek 4)</span>
+          <p style="font-size:0.9rem; margin-top:var(--space-sm); margin-bottom:var(--space-xs);">
+            <strong>P:</strong> Prinsip adil dalam proses asesmen belum bisa dipastikan.<br>
+            <strong>L:</strong> FR.AK-01.<br>
+            <strong>O:</strong> Asesor belum menandatangani persetujuan dan menjaga kerahasiaan.<br>
+            <strong>R:</strong> Unit kompetensi M.74SPS03.090.1.
+          </p>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin-bottom:0;">
+            <em>Kalimat FR.VA:</em> "Prinsip adil proses asesmen belum bisa dipastikan, terbukti pada FR AK-01 asesor belum menandatangani persetujuan dan menjaga kerahasiaan, sehingga tidak sesuai dengan unit kompetensi M.74SPS03.090.1, Melaksanakan Asesmen."
+          </p>
+        </div>
+
+        <div class="inset">
+          <span class="status-tag">Contoh 3 — Sebelum Asesmen (Aspek 1)</span>
+          <p style="font-size:0.9rem; margin-top:var(--space-sm); margin-bottom:var(--space-xs);">
+            <strong>P:</strong> Reliabilitas rencana/perangkat asesmen belum bisa dipastikan.<br>
+            <strong>L:</strong> FR.IA-02 Tugas Praktik Demonstrasi.<br>
+            <strong>O:</strong> Waktu yang diperlukan untuk menyelesaikan tugas praktik demonstrasi belum dituliskan.<br>
+            <strong>R:</strong> Unit kompetensi M.74SPS03.088.2.
+          </p>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin-bottom:0;">
+            <em>Kalimat FR.VA:</em> "Reliabilitas rencana asesmen belum bisa dipastikan, terbukti pada FR IA-02 Tugas Praktik Demonstrasi belum dituliskan berapa waktu yang diperlukan untuk menyelesaikan tugas praktik demonstrasi, sehingga tidak sesuai dengan unit kompetensi M.74SPS03.088.2."
+          </p>
+        </div>
+      </div>
+
+      <!-- Penyusun Kalimat PLOR Interaktif -->
+      <div class="frva-sheet no-print" id="plor-builder">
+        <h3>Penyusun Kalimat Temuan PLOR &amp; Rekomendasi Interaktif</h3>
+        <p class="field-hint">Susun temuan validasi terstruktur sesuai kaidah PLOR lalu kirim langsung ke Bagian 3 Formulir FR.VA.</p>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="plor-aspek">Aspek Validasi (Sesuai Periode)</label>
+            <select id="plor-aspek" onchange="updatePlorPreview()">
+              <option value="Rencana Asesmen">1. Rencana Asesmen (Sebelum Asesmen)</option>
+              <option value="Interpretasi Standar Kompetensi">2. Interpretasi Standar Kompetensi (Sebelum Asesmen)</option>
+              <option value="Interpretasi Acuan Pembanding lainnya">3. Interpretasi Acuan Pembanding lainnya (Sebelum Asesmen)</option>
+              <option value="Proses Asesmen">4. Proses Asesmen (Saat Asesmen)</option>
+              <option value="Penyeleksian dan Penerapan Metode Asesmen">5. Penyeleksian &amp; Penerapan Metode (Saat Asesmen)</option>
+              <option value="Penyeleksian dan Penerapan Perangkat Asesmen">6. Penyeleksian &amp; Penerapan Perangkat (Saat Asesmen)</option>
+              <option value="Bukti-bukti yang Dikumpulkan">7. Bukti-bukti yang Dikumpulkan (Setelah Asesmen)</option>
+              <option value="Pengambilan Keputusan">8. Pengambilan Keputusan (Setelah Asesmen)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="plor-unsur">P (Problem) — Unsur VATM / VRFF</label>
+            <select id="plor-unsur" onchange="updatePlorPreview()">
+              <option value="Validitas">Validitas (Prinsip Asesmen / Aturan Bukti)</option>
+              <option value="Reliabilitas">Reliabilitas (Prinsip Asesmen)</option>
+              <option value="Prinsip Fleksibilitas">Fleksibilitas (Prinsip Asesmen)</option>
+              <option value="Prinsip Adil (Fairness)">Prinsip Adil / Fairness (Prinsip Asesmen)</option>
+              <option value="Keaslian bukti">Keaslian / Otentik (Aturan Bukti)</option>
+              <option value="Keterkinian bukti">Keterkinian / Terkini (Aturan Bukti)</option>
+              <option value="Kecukupan (Memadai) bukti">Memadai / Kecukupan (Aturan Bukti)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="plor-lokasi">L (Lokasi Temuan)</label>
+            <input type="text" id="plor-lokasi" value="FR.IA-02 Tugas Praktik Demonstrasi" oninput="updatePlorPreview()">
+          </div>
+          <div class="field-group">
+            <label for="plor-ref">R (Referensi Acuan)</label>
+            <input type="text" id="plor-ref" value="Unit Kompetensi M.74SPS03.088.2 Merencanakan Aktivitas dan Proses Asesmen" oninput="updatePlorPreview()">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="plor-evidence">O (Objektif Evidence / Fakta Ketidaksesuaian)</label>
+            <textarea id="plor-evidence" oninput="updatePlorPreview()">belum mencantumkan alokasi waktu pengerjaan tugas praktik demonstrasi pada skenario instruksi asesi</textarea>
+          </div>
+          <div class="field-group">
+            <label for="plor-rekom-preset">Kategori Rekomendasi Perbaikan (14 Opsi BNSP)</label>
+            <select id="plor-rekom-preset" onchange="applyRekomPreset()">
+              <option value="Perubahan/pengembangan untuk perangkat asesmen yang baru.">Perubahan/pengembangan perangkat asesmen</option>
+              <option value="Perubahan terhadap rencana asesmen.">Perubahan terhadap rencana asesmen</option>
+              <option value="Perubahan terhadap metode asesmen terpilih.">Perubahan terhadap metode asesmen terpilih</option>
+              <option value="Tindakan koreksi terhadap sistem, kebijakan dan prosedur asesmen.">Tindakan koreksi sistem, kebijakan &amp; prosedur</option>
+              <option value="Perbaikan terhadap pengelolaan rekaman.">Perbaikan terhadap pengelolaan rekaman</option>
+              <option value="Perbaikan terhadap proses pengumpulan bukti.">Perbaikan terhadap proses pengumpulan bukti</option>
+              <option value="Tambahan informasi bagi asesor dan asesi.">Tambahan informasi bagi asesor dan asesi</option>
+              <option value="Strategi pengembangan profesi untuk asesor yang berkelanjutan.">Strategi pengembangan profesi asesor berkelanjutan</option>
+              <option value="Peningkatan dalam pemberian konsultasi/dukungan/supervisi terhadap asesor.">Peningkatan konsultasi/dukungan/supervisi asesor</option>
+              <option value="Ketersediaan dokumen penunjang.">Ketersediaan dokumen penunjang</option>
+              <option value="Perubahan terhadap strategi asesmen.">Perubahan terhadap strategi asesmen</option>
+              <option value="Perubahan terhadap sumber daya asesmen.">Perubahan terhadap sumber daya asesmen</option>
+              <option value="Perbaikan dalam perjanjian kemitraan.">Perbaikan dalam perjanjian kemitraan</option>
+              <option value="Hubungan dengan narasumber ahli maupun tenaga spesialis pendukung asesmen.">Hubungan dengan narasumber ahli / spesialis</option>
+            </select>
+            <label for="plor-rekom-text" style="margin-top:var(--space-xs);">Teks Rekomendasi Spesifik</label>
+            <textarea id="plor-rekom-text" oninput="updatePlorPreview()">Melakukan revisi pada FR.IA-02 dengan menambahkan batas waktu pengerjaan pada instruksi asesi sebelum perangkat digunakan dalam asesmen.</textarea>
+          </div>
+        </div>
+
+        <div class="inset" style="margin-bottom:var(--space-md);">
+          <span class="figure-label">Pratinjau Kalimat Temuan PLOR</span>
+          <div id="plor-preview" style="font-weight:600;"></div>
+        </div>
+
+        <button type="button" class="button" onclick="appendPlorToFrva()">Kirim Temuan &amp; Rekomendasi ke Formulir FR.VA Bagian 3</button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: EVALUASI TEORI INTERAKTIF -->
+    <section id="sec-evaluasi" class="modul-only-section">
+      <div class="section-head">
+        <span class="step-badge">06</span>
+        <div>
+          <span class="section-kicker">Evaluasi Pengetahuan MKVA</span>
+          <h2>Uji Pemahaman Materi Validasi Asesmen (8 Soal)</h2>
+        </div>
+      </div>
+
+      <p>
+        Jawab seluruh soal berikut untuk menguji penguasaan konsep 5W1H, pengelompokan aspek per periode validasi, prinsip asesmen, aturan bukti, dan kaidah PLOR.
+      </p>
+
+      <div class="inset" id="quiz-score-bar" style="margin-bottom: var(--space-md); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+        <div>
+          <span class="figure-label">Skor Evaluasi Teori</span>
+          <div class="figure-value" id="quiz-score-value">0 / 8 Benar</div>
+        </div>
+        <button type="button" class="button button--secondary button--compact no-print" onclick="resetQuiz()">Ulangi Evaluasi</button>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- SECTION 7: LAMPIRAN LENGKAP -->
+    <section id="sec-lampiran" class="modul-only-section">
+      <div class="section-head">
+        <span class="step-badge">07</span>
+        <div>
+          <span class="section-kicker">Bagian F — Lampiran</span>
+          <h2>Kamus Istilah, Unit Kompetensi M.74SPS03.095.1, dan Referensi</h2>
+        </div>
+      </div>
+
+      <details open>
+        <summary>1. Kamus Istilah Validasi Asesmen</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th style="width:190px;">Istilah</th><th>Definisi Menurut Modul BNSP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Validasi</strong></td><td>Sebuah proses yang melibatkan asesor yang bekerja sama untuk meninjau, membandingkan, dan mengevaluasi proses asesmen dan hasil asesmen terkait dengan unit kompetensi acuan.</td></tr>
+              <tr><td><strong>Perangkat Asesmen</strong></td><td>Suatu perangkat yang terdiri dari instrumen dan instruksi untuk mengumpulkan dan menginterpretasikan bukti.</td></tr>
+              <tr><td><strong>Asesor</strong></td><td>Seseorang yang mengumpulkan bukti untuk memastikan pemenuhan persyaratan dari suatu standar kompetensi.</td></tr>
+              <tr><td><strong>Validator</strong></td><td>Orang yang melakukan validasi.</td></tr>
+              <tr><td><strong>Panel Asesmen</strong></td><td>Proses mengevaluasi bukti-bukti yang dikumpulkan terhadap kompetensi seseorang, terdiri dari beberapa orang yang memiliki keahlian dan pengalaman relevan.</td></tr>
+              <tr><td><strong>Moderasi</strong></td><td>Proses menyelaraskan penilaian asesmen dan standar untuk memastikan standar yang sama diterapkan pada semua hasil asesmen dalam unit kompetensi yang sama.</td></tr>
+              <tr><td><strong>Rekaman Asesmen</strong></td><td>Dokumentasi yang mencatat hasil dan detail dari proses asesmen kompetensi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. Batasan Variabel, Peralatan, Regulasi, dan Panduan Penilaian Unit Kompetensi</summary>
+        <div class="card-grid">
+          <div class="inset">
+            <h4>Peralatan, Perlengkapan &amp; Regulasi</h4>
+            <ul style="padding-left:1.25rem; font-size:0.9375rem; margin:var(--space-xs) 0 0;">
+              <li><strong>Peralatan:</strong> Standar kompetensi/acuan pembanding, Rencana Asesmen, Perangkat Asesmen, Perangkat Validasi, Dokumentasi Asesmen LSP.</li>
+              <li><strong>Perlengkapan:</strong> Komputer, printer, LCD/monitor, ATK, ruang validasi.</li>
+              <li><strong>Regulasi:</strong> PP No. 31 Tahun 2006 (Sistem Pelatihan Kerja Nasional) &amp; Permenakertrans No. 5 Tahun 2012 (Sistem Standardisasi Kompetensi Kerja Nasional).</li>
+              <li><strong>Norma &amp; Standar:</strong> Kode etik asesor, Pedoman BNSP terkait asesmen, dan prosedur tentang asesmen.</li>
+            </ul>
+          </div>
+          <div class="inset">
+            <h4>Panduan Penilaian &amp; Persyaratan Bukti</h4>
+            <ul style="padding-left:1.25rem; font-size:0.9375rem; margin:var(--space-xs) 0 0;">
+              <li><strong>Tinjauan Asesmen:</strong> Kandidat harus berpartisipasi aktif dan berkontribusi dalam minimal <strong>2 kali sesi validasi</strong> menggunakan pendekatan dan kegiatan validasi yang berbeda.</li>
+              <li><strong>Sikap Kerja:</strong> Kapasitas berpikir secara logis dan jelas, serta kemauan memperhatikan, menerima, dan menggunakan umpan balik.</li>
+              <li><strong>Aspek Kritis Penilaian:</strong> Ketelitian membahas aspek penting validasi, kecermatan menjelaskan tujuan &amp; tanggung jawab hukum/etika, ketelitian menyusun dokumentasi temuan, serta ketepatan komunikasi dengan pihak relevan.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Referensi dan Daftar Penyusun Modul (Edisi Revisi 7 — MKVA 2023)</summary>
+        <p style="font-size:0.9375rem;">
+          <strong>Referensi:</strong> (1) Keputusan Menteri Ketenagakerjaan Republik Indonesia Nomor 333 Tahun 2020: Unit Kompetensi Memberikan Kontribusi dalam Validasi Asesmen; (2) <em>Participate in Validation Assessment</em>, Aspire Training and Consulting (2017); (3) Diane Lawlor &amp; Michael Tovey, <em>Training in Australia</em> (2011); (4) <em>Guide for Developing Assessment Tools</em> (2009); (5) Dan Hill, Terry Hill &amp; Lee Perlitz, <em>Professional Training and Assessment</em> (2012).
+        </p>
+        <p style="font-size:0.9375rem; margin-bottom:0;">
+          <strong>Tim Pengarah &amp; Penyusun:</strong> Pengarah (Ketua: Kunjung Masehat; Anggota: M. Zubair, Mulyanto, Bonardo Aldo Tobing, Henny S. Widyaningsih, Fauziah); Tim Penyusun (Ketua: Miftakul Azis; Anggota: Tetty DS. Ariyanto, Surono, Rachmad Sugiyanto, Asrizal Tatang, Imam Mudofir, Nes Yandri, Nurul Indah Susanti, Heri Budi Utomo, Dewi Eka, Irwan Usman, Senggono); Tim Asistensi (Ketua: Nita Dwi Apriliawati; Anggota: Sabar Moratua, Dwi Hadianto, Amirudin Yusuf). Sumber: Modul Askom RCC V 2023 rev 7 - MKVA (BNSP).
+        </p>
+      </details>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // LOGIN AUTHENTICATION
+    // =========================================================================
+    const LOGIN_USER = `mkva`;
+    const LOGIN_PASS = `imanmkva`;
+    const LOGIN_SESSION_KEY = `mkva_auth_logged_in`;
+
+    function setAuthenticatedUI(isAuthed) {
+      const loginView = document.getElementById(`login-view`);
+      const appHeader = document.getElementById(`app-header`);
+      const mainContent = document.getElementById(`main-content`);
+      const pngPanel = document.getElementById(`png-preview-panel`);
+
+      if (loginView) loginView.classList.toggle(`is-hidden`, isAuthed);
+      if (appHeader) appHeader.classList.toggle(`is-hidden`, !isAuthed);
+      if (mainContent) mainContent.classList.toggle(`is-hidden`, !isAuthed);
+      if (!isAuthed && pngPanel) pngPanel.classList.remove(`is-visible`);
+    }
+
+    function checkLoginSession() {
+      let isAuthed = false;
+      try {
+        isAuthed = sessionStorage.getItem(LOGIN_SESSION_KEY) === `1`;
+      } catch (e) {
+        isAuthed = false;
+      }
+      setAuthenticatedUI(isAuthed);
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const userEl = document.getElementById(`login-username`);
+      const passEl = document.getElementById(`login-password`);
+      const errEl = document.getElementById(`login-error`);
+
+      const u = userEl ? userEl.value.trim() : ``;
+      const p = passEl ? passEl.value : ``;
+
+      if (u === LOGIN_USER && p === LOGIN_PASS) {
+        if (errEl) errEl.classList.remove(`is-visible`);
+        try {
+          sessionStorage.setItem(LOGIN_SESSION_KEY, `1`);
+        } catch (e) {
+          // Ignore storage error
+        }
+        setAuthenticatedUI(true);
+        window.scrollTo({ top: 0, behavior: `auto` });
+      } else {
+        if (errEl) errEl.classList.add(`is-visible`);
+        if (passEl) {
+          passEl.value = ``;
+          passEl.focus();
+        }
+      }
+    }
+
+    function handleLogout() {
+      try {
+        sessionStorage.removeItem(LOGIN_SESSION_KEY);
+      } catch (e) {
+        // Ignore storage error
+      }
+      const userEl = document.getElementById(`login-username`);
+      const passEl = document.getElementById(`login-password`);
+      const errEl = document.getElementById(`login-error`);
+      if (userEl) userEl.value = ``;
+      if (passEl) passEl.value = ``;
+      if (errEl) errEl.classList.remove(`is-visible`);
+      setAuthenticatedUI(false);
+      window.scrollTo({ top: 0, behavior: `auto` });
+    }
+
+    // =========================================================================
+    // DATA DEFINITIONS (GROUNDED IN MODUL ASKOM RCC V 2023 REV 7 - MKVA)
+    // =========================================================================
+
+    const ASPECT_PERIOD_MAP = [
+      { no: 1, name: `Rencana Asesmen`, period: `sebelum`, periodLabel: `Sebelum Asesmen`, flexAllowed: true },
+      { no: 2, name: `Interpretasi Standar Kompetensi`, period: `sebelum`, periodLabel: `Sebelum Asesmen`, flexAllowed: true },
+      { no: 3, name: `Interpretasi Acuan Pembanding lainnya`, period: `sebelum`, periodLabel: `Sebelum Asesmen`, flexAllowed: true },
+      { no: 4, name: `Proses Asesmen`, period: `saat`, periodLabel: `Saat Asesmen`, flexAllowed: true },
+      { no: 5, name: `Penyeleksian dan Penerapan Metode Asesmen`, period: `saat`, periodLabel: `Saat Asesmen`, flexAllowed: true },
+      { no: 6, name: `Penyeleksian dan Penerapan Perangkat Asesmen`, period: `saat`, periodLabel: `Saat Asesmen`, flexAllowed: true },
+      { no: 7, name: `Bukti-bukti yang Dikumpulkan`, period: `setelah`, periodLabel: `Setelah Asesmen`, flexAllowed: true },
+      { no: 8, name: `Pengambilan Keputusan`, period: `setelah`, periodLabel: `Setelah Asesmen`, flexAllowed: true }
+    ];
+
+    const MATRIX_COLS = [
+      { key: `ab_v`, group: `Aturan Bukti`, code: `V`, title: `Valid` },
+      { key: `ab_a`, group: `Aturan Bukti`, code: `A`, title: `Asli` },
+      { key: `ab_t`, group: `Aturan Bukti`, code: `T`, title: `Terkini` },
+      { key: `ab_m`, group: `Aturan Bukti`, code: `M`, title: `Memadai` },
+      { key: `pa_v`, group: `Prinsip Asesmen`, code: `V`, title: `Valid` },
+      { key: `pa_r`, group: `Prinsip Asesmen`, code: `R`, title: `Reliabel` },
+      { key: `pa_f`, group: `Prinsip Asesmen`, code: `F`, title: `Fleksibel` },
+      { key: `pa_a`, group: `Prinsip Asesmen`, code: `F`, title: `Adil (Fairness)` }
+    ];
+
+    const FRVA_TUJUAN_ITEMS = [
+      `Bagian dari Proses Penjaminan Mutu Organisasi`,
+      `Mengantisipasi Risiko dalam pelatihan & asesmen`,
+      `Memenuhi Persyaratan BNSP`,
+      `Memastikan Kesesuaian Bukti`,
+      `Meningkatkan Kualitas Asesmen`,
+      `Mengevaluasi Kualitas Perangkat Asesmen`
+    ];
+
+    const FRVA_KONTEKS_ITEMS = [
+      `Internal Organisasi`,
+      `Eksternal Organisasi`,
+      `Proses Lisensi / Re-lisensi`,
+      `Dengan Kolega Asesor`,
+      `Kolega dari Organisasi Pelatihan atau Asesmen`
+    ];
+
+    const FRVA_PENDEKATAN_ITEMS = [
+      `Panel asesmen`,
+      `Pertemuan moderasi`,
+      `Mengkaji perangkat asesmen`,
+      `Acuan pembanding / Benchmarking`,
+      `Pengujian lapangan dan uji coba perangkat asesmen`,
+      `Umpan balik dari klien`,
+      `Mengkaji bukti-bukti`
+    ];
+
+    const FRVA_PIHAK_ITEMS = [
+      { id: `asesor`, label: `Asesor Kompetensi (wajib)`, required: true },
+      { id: `lead`, label: `Lead Asesor / Ketua TUK`, required: false },
+      { id: `manager`, label: `Manager / Supervisor`, required: false },
+      { id: `ahli`, label: `Tenaga Ahli di bidangnya`, required: false },
+      { id: `koord`, label: `Koordinator Pelatihan`, required: false },
+      { id: `industri`, label: `Anggota Asosiasi Industri / Profesi`, required: false }
+    ];
+
+    const FRVA_ACUAN_ITEMS = [
+      `Standar Kompetensi (SKKNI/SKKK/SKKI)`,
+      `Skema Sertifikasi`,
+      `SOP / IK`,
+      `Manual Instruction / Book Manual`,
+      `Standar Kinerja`
+    ];
+
+    const FRVA_DOKUMEN_ITEMS = [
+      `Perangkat Asesmen (FR.IA / FR.MAPA)`,
+      `Peraturan / Pedoman BNSP`,
+      `Bukti-bukti hasil asesmen (FR.AK / Portofolio)`,
+      `Form Aplikasi (FR.APL.01 / FR.APL.02)`
+    ];
+
+    // Form Bantu Data (dari Tabel 6, 7, 8 Modul BNSP)
+    const FB_SEBELUM_ITEMS = [
+      { id: `sb1`, cat: `Aturan Bukti — VALID`, q: `Apakah seluruh perangkat asesmen sesuai unit-unit kompetensi pada skema sertifikasi?`, check: `1. FR.IA yang akan digunakan; 2. Skema sertifikasi dan unit-unit kompetensinya.`, aspect: `Rencana Asesmen`, loc: `FR.IA & Skema Sertifikasi` },
+      { id: `sb2`, cat: `Aturan Bukti — VALID`, q: `Apakah seluruh interpretasi unit kompetensi sudah sesuai antara karakteristik asesi, konteks asesmen, metode dan instrumen asesmen pada MAPA 01?`, check: `1. FR.IA yang akan digunakan; 2. FR.MAPA.01.`, aspect: `Interpretasi Standar Kompetensi`, loc: `FR.MAPA-01` },
+      { id: `sb3`, cat: `Aturan Bukti — VALID`, q: `Akankah bukti-bukti memperlihatkan kinerja asesi yang dipersyaratkan unit-unit kompetensi?`, check: `1. FR.IA; 2. Skema sertifikasi & unit kompetensi.`, aspect: `Rencana Asesmen`, loc: `FR.IA & Unit Kompetensi` },
+      { id: `sb4`, cat: `Aturan Bukti — VALID`, q: `Akankah asesi memperlihatkan kinerjanya melalui simulasi sesuai persyaratan di tempat kerja secara realistik?`, check: `1. FR.IA; 2. SOP/Standar Industri/Kurikulum.`, aspect: `Interpretasi Acuan Pembanding lainnya`, loc: `FR.IA-02 & SOP` },
+      { id: `sb5`, cat: `Aturan Bukti — VALID`, q: `Apakah bukti-bukti yang akan dikumpulkan memperlihatkan asesi memahami apa yang mereka kerjakan?`, check: `1. FR.IA; 2. SOP/Standar Kinerja.`, aspect: `Rencana Asesmen`, loc: `FR.IA-03/05/07` },
+      { id: `sb6`, cat: `Aturan Bukti — ASLI`, q: `Apakah perangkat asesmen melalui metode asesmen akan memperlihatkan keaslian dari bukti-bukti yang akan dikumpulkan?`, check: `FR.IA yang akan digunakan.`, aspect: `Rencana Asesmen`, loc: `FR.IA` },
+      { id: `sb7`, cat: `Aturan Bukti — TERKINI`, q: `Apakah standar yang digunakan sudah sesuai dengan standar industri dan melampirkan SOP industri?`, check: `1. FR.IA; 2. SOP/Standar Industri.`, aspect: `Interpretasi Acuan Pembanding lainnya`, loc: `SOP Industri` },
+      { id: `sb8`, cat: `Aturan Bukti — TERKINI`, q: `Apakah perangkat asesmen memperlihatkan telah memenuhi aturan-aturan pemerintah terbaru?`, check: `1. FR.IA; 2. Peraturan terkait.`, aspect: `Interpretasi Acuan Pembanding lainnya`, loc: `Perangkat FR.IA` },
+      { id: `sb9`, cat: `Aturan Bukti — TERKINI`, q: `Akankah bukti dari perangkat asesmen memperlihatkan aplikasi teknologi terbaru?`, check: `1. FR.IA; 2. Manual book teknologi.`, aspect: `Interpretasi Acuan Pembanding lainnya`, loc: `Manual Book / FR.IA` },
+      { id: `sb10`, cat: `Aturan Bukti — MEMADAI`, q: `Apakah bukti-bukti yang akan dikumpulkan memenuhi seluruh aspek pengetahuan, keterampilan, sikap, serta dimensi kompetensi?`, check: `1. FR.IA; 2. Standar Kompetensi.`, aspect: `Interpretasi Standar Kompetensi`, loc: `FR.MAPA-01 & FR.IA` },
+      { id: `sb11`, cat: `Aturan Bukti — MEMADAI`, q: `Apakah perangkat asesmen menggunakan lebih dari satu sumber bukti dan memadai untuk mendukung keputusan?`, check: `1. FR.IA; 2. FR.MAPA.01; 3. Standar Kompetensi/SOP.`, aspect: `Rencana Asesmen`, loc: `FR.MAPA-01 & FR.IA` },
+      { id: `sb12`, cat: `Prinsip Asesmen — VALID`, q: `Apakah perangkat asesmen jelas menentukan tujuan, populasi sasaran, bukti, aturan keputusan, batasan perangkat, serta validitas konstruksi literasi/numerasi?`, check: `1. FR.IA; 2. Standar Kompetensi; 3. Rekaman uji coba.`, aspect: `Rencana Asesmen`, loc: `FR.IA` },
+      { id: `sb13`, cat: `Prinsip Asesmen — RELIABEL`, q: `Apakah struktur dan tata letak logis, bahasa jelas, dan tersedia petunjuk penggunaan instrumen bagi asesor & asesi (termasuk waktu & versi berlaku)?`, check: `1. FR.IA (petunjuk penggunaan); 2. Rekaman uji coba.`, aspect: `Rencana Asesmen`, loc: `FR.IA` },
+      { id: `sb14`, cat: `Prinsip Asesmen — RELIABEL`, q: `Apakah tersedia format identitas (nama asesor/asesi, tanggal, lokasi, komentar kualitas bukti, hasil) serta skenario tidak menimbulkan multi-tafsir?`, check: `1. FR.IA; 2. Standar Kompetensi.`, aspect: `Rencana Asesmen`, loc: `FR.IA` },
+      { id: `sb15`, cat: `Prinsip Asesmen — FLEKSIBEL`, q: `Apakah tersedia kemungkinan yang beralasan sebagai pilihan yang fleksibel bagi asesi untuk melengkapi dan mengumpulkan bukti?`, check: `1. FR.IA; 2. FR.MAPA.01; 3. Ketersediaan FR.AK.07.`, aspect: `Rencana Asesmen`, loc: `FR.MAPA-01 & FR.AK-07` },
+      { id: `sb16`, cat: `Prinsip Asesmen — ADIL`, q: `Apakah ada dokumen yang menunjukkan asesi diberikan informasi jelas tentang bukti yang diharapkan, hak banding, dan umpan balik yang sesuai?`, check: `1. FR.MAPA.01; 2. FR.AK.01, FR.AK.02, FR.AK.04; 3. SOP Melaksanakan Asesmen.`, aspect: `Rencana Asesmen`, loc: `FR.AK-01 / AK-04` }
+    ];
+
+    const FB_SAAT_ITEMS = [
+      { id: `st1`, group: `1. Menetapkan dan Memelihara Lingkungan Asesmen`, code: `1.1`, text: `Rencana asesmen diinterpretasi, kebijakan dan prosedur sistem asesmen, serta persyaratan organisasi dikonfirmasikan dengan orang yang relevan (salam, tujuan pra-asesmen, verifikasi FR.APL.01 & skema).`, aspect: `Proses Asesmen` },
+      { id: `st2`, group: `1. Menetapkan dan Memelihara Lingkungan Asesmen`, code: `1.2`, text: `Acuan pembanding asesmen (unit kompetensi, SOP) dan perangkat asesmen diakses dan diinterpretasi untuk memastikan bukti dan cara pengumpulan bukti, serta cek asesmen mandiri (FR.APL.02).`, aspect: `Proses Asesmen` },
+      { id: `st3`, group: `1. Menetapkan dan Memelihara Lingkungan Asesmen`, code: `1.3`, text: `Rincian rencana asesmen (FR.MAPA.01) dan proses asesmen dijelaskan, dibahas, dan diklarifikasi dengan asesi, termasuk penyesuaian wajar (FR.AK.07), asesmen ulang, dan proses banding (FR.AK.04).`, aspect: `Proses Asesmen` },
+      { id: `st4`, group: `1. Menetapkan dan Memelihara Lingkungan Asesmen`, code: `1.4`, text: `Usulan perubahan proses asesmen dirundingkan dan disepakati bersama asesi; persetujuan dan kerahasiaan ditandatangani asesor dan asesi (FR.AK.01).`, aspect: `Proses Asesmen` },
+      { id: `st5`, group: `2. Mengumpulkan Bukti yang Berkualitas`, code: `2.1`, text: `Rencana asesmen (FR.MAPA.01) diikuti sebagai panduan pelaksanaan asesmen; metode dan perangkat asesmen digunakan sesuai penetapan (Portofolio IA.08–10, Observasi IA.01–03, Tanya Jawab IA.05–07).`, aspect: `Penyeleksian dan Penerapan Metode Asesmen` },
+      { id: `st6`, group: `2. Mengumpulkan Bukti yang Berkualitas`, code: `2.2`, text: `Prinsip-prinsip asesmen dan aturan-aturan bukti diterapkan konsisten selama pengumpulan bukti yang berkualitas.`, aspect: `Penyeleksian dan Penerapan Perangkat Asesmen` },
+      { id: `st7`, group: `2. Mengumpulkan Bukti yang Berkualitas`, code: `2.3`, text: `Kebijakan, prosedur sistem asesmen, serta persyaratan organisasi/hukum/etika dan K3 selama asesmen dibahas dan diterapkan.`, aspect: `Proses Asesmen` },
+      { id: `st8`, group: `3. Mendukung Asesmen`, code: `3.1`, text: `Asesi dibimbing secara jelas dan proporsional dalam pengumpulan bukti.`, aspect: `Proses Asesmen` },
+      { id: `st9`, group: `3. Mendukung Asesmen`, code: `3.2`, text: `Komunikasi yang sesuai dan keterampilan interpersonal yang positif digunakan selama proses asesmen.`, aspect: `Proses Asesmen` },
+      { id: `st10`, group: `3. Mendukung Asesmen`, code: `3.3`, text: `Keputusan mengenai penyesuaian yang beralasan (FR.AK.07) berdasarkan kebutuhan dan karakteristik asesi dibuat bersama asesi bila relevan.`, aspect: `Penyeleksian dan Penerapan Metode Asesmen` },
+      { id: `st11`, group: `3. Mendukung Asesmen`, code: `3.4`, text: `Dukungan spesialis sesuai rencana asesmen diakses dan dilibatkan dalam pengumpulan bukti bila diperlukan.`, aspect: `Penyeleksian dan Penerapan Perangkat Asesmen` },
+      { id: `st12`, group: `4. Membuat Keputusan Asesmen (Saat Pelaksanaan)`, code: `4.1`, text: `Keterbatasan perolehan dan evaluasi bukti yang berkualitas diidentifikasi dan dicatat.`, aspect: `Penyeleksian dan Penerapan Perangkat Asesmen` },
+      { id: `st13`, group: `4. Membuat Keputusan Asesmen (Saat Pelaksanaan)`, code: `4.2`, text: `Bukti yang telah dikumpulkan diperiksa, dievaluasi, dan direkapitulasi pada perangkat asesmen dan FR.AK.02.`, aspect: `Proses Asesmen` },
+      { id: `st14`, group: `4. Membuat Keputusan Asesmen (Saat Pelaksanaan)`, code: `4.3`, text: `Pertimbangan berdasarkan prinsip asesmen dan aturan bukti digunakan untuk memutuskan pencapaian kompetensi asesi (K/BK).`, aspect: `Proses Asesmen` },
+      { id: `st15`, group: `4. Membuat Keputusan Asesmen (Saat Pelaksanaan)`, code: `4.4`, text: `Keputusan asesmen dicatat, ditandatangani di perangkat asesmen, dan disampaikan kepada peserta (FR.AK.02).`, aspect: `Proses Asesmen` },
+      { id: `st16`, group: `4. Membuat Keputusan Asesmen (Saat Pelaksanaan)`, code: `4.5`, text: `Umpan balik yang jelas dan membangun diberikan, tindak lanjut BK diisi, peserta mengisi FR.AK.03, laporan FR.AK.05 & tinjauan FR.AK.06 disusun.`, aspect: `Proses Asesmen` }
+    ];
+
+    const FB_SETELAH_ITEMS = [
+      { id: `sl1`, cat: `Aturan Bukti — VALID`, q: `Apakah bukti-bukti yang telah dikumpulkan sesuai unit-unit kompetensi pada skema sertifikasi?`, check: `1. Rekaman FR.AK.02; 2. Rekaman instrumen asesmen (FR.IA).`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `FR.AK-02 & FR.IA` },
+      { id: `sl2`, cat: `Aturan Bukti — VALID`, q: `Apakah bukti-bukti yang telah dikumpulkan memperlihatkan kesesuaiannya dengan SOP di tempat kerja asesi?`, check: `1. Rekaman FR.IA; 2. SOP/Standar Industri/Kurikulum.`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA` },
+      { id: `sl3`, cat: `Aturan Bukti — ASLI`, q: `Apakah bukti-bukti memperlihatkan keaslian dari kinerja asesi?`, check: `Rekaman instrumen asesmen yang digunakan (FR.IA).`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA` },
+      { id: `sl4`, cat: `Aturan Bukti — TERKINI`, q: `Apakah bukti-bukti memenuhi standar industri (termasuk lampiran SOP industri) dan aturan pemerintah/lembaga terbaru?`, check: `1. Rekaman FR.IA; 2. SOP & pedoman terbaru.`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA` },
+      { id: `sl5`, cat: `Aturan Bukti — TERKINI`, q: `Apakah bukti-bukti dari perangkat asesmen memperlihatkan aplikasi atau teknologi terbaru?`, check: `Rekaman instrumen asesmen yang digunakan.`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA` },
+      { id: `sl6`, cat: `Aturan Bukti — MEMADAI`, q: `Apakah bukti-bukti yang telah dikumpulkan memenuhi seluruh aspek pengetahuan, keterampilan, sikap, serta dimensi kompetensi?`, check: `Rekaman instrumen asesmen yang digunakan.`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA` },
+      { id: `sl7`, cat: `Aturan Bukti — MEMADAI`, q: `Apakah bukti merupakan hasil dari lebih dari satu sumber bukti dan memadai untuk mendukung keputusan?`, check: `Rekaman instrumen asesmen yang digunakan.`, aspect: `Bukti-bukti yang Dikumpulkan`, loc: `Rekaman FR.IA & FR.AK-02` },
+      { id: `sl8`, cat: `Prinsip Asesmen — VALID`, q: `Apakah seluruh bukti mengakses & menginterpretasikan acuan pembanding serta relevan dengan keputusan asesmen untuk unit yang diases?`, check: `1. Rekaman instrumen; 2. Rekaman FR.AK.02; 3. Kunci jawaban / Standar kompetensi.`, aspect: `Pengambilan Keputusan`, loc: `FR.AK-02 & FR.IA` },
+      { id: `sl9`, cat: `Prinsip Asesmen — RELIABEL`, q: `Apakah bukti-bukti menunjukkan kehandalan terhadap persyaratan unit kompetensi/skema/SOP dan setiap asesor mengikuti rencana asesmen?`, check: `1. Rekaman FR.AK.02 & FR.AK.05; 2. SOP Melaksanakan Asesmen; 3. Rekaman FR.IA.`, aspect: `Pengambilan Keputusan`, loc: `FR.AK-02 & FR.AK-05` },
+      { id: `sl10`, cat: `Prinsip Asesmen — FLEKSIBEL`, q: `Apakah ada dokumen yang memperlihatkan asesi diberikan kesempatan penyesuaian sesuai karakteristik atau konteks tempat kerja?`, check: `Rekaman FR.AK.07 (jika ada penyesuaian wajar).`, aspect: `Pengambilan Keputusan`, loc: `FR.AK-07` },
+      { id: `sl11`, cat: `Prinsip Asesmen — ADIL`, q: `Apakah bukti digunakan untuk memberikan keputusan berdasarkan pencapaian kompetensi dan asesi diberikan umpan balik yang sesuai?`, check: `1. Rekaman FR.AK.01 & FR.AK.02; 2. Rekaman FR.AK.03 (Umpan balik).`, aspect: `Pengambilan Keputusan`, loc: `FR.AK-02 & FR.AK-03` }
+    ];
+
+    const LIK_CHECKLIST_ITEMS = [
+      `A.1 Mengkonfirmasi dan mendiskusikan tujuan, fokus, dan konteks validasi (EK 1)`,
+      `A.2 Menganalisis acuan pembanding relevan & menyepakati bukti yang dibutuhkan (EK 1)`,
+      `A.3 Mengidentifikasi dan menyepakati bersama dokumen terkait yang relevan (EK 1)`,
+      `B.1 Mendemonstrasikan partisipasi aktif dengan komunikasi sesuai (EK 2)`,
+      `B.2 Meninjau, membandingkan, dan mengevaluasi aspek sesuai periode (EK 2)`,
+      `B.3 Melakukan tinjauan, perbandingan, dan evaluasi sesuai prinsip asesmen & aturan bukti (EK 2)`,
+      `B.4 Memeriksa keakuratan dan keterkinian versi seluruh dokumen validasi (EK 2)`,
+      `C.1 Mendiskusikan, menganalisis, dan menyepakati temuan validasi dengan kaidah PLOR (EK 3)`,
+      `C.2 Mendiskusikan, menyepakati, dan mencatat rekomendasi peningkatan praktik (EK 3)`,
+      `C.3 Menyusun rencana implementasi perubahan praktik asesmen (EK 3)`,
+      `Hasil 1: Rekaman persiapan proses validasi sesuai tujuan, fokus, dan konteks secara logis dan jelas`,
+      `Hasil 2: Rekaman kontribusi dalam proses asesmen sesuai aturan bukti dan prinsip asesmen`,
+      `Hasil 3: Rekaman rekomendasi hasil validasi sesuai temuan validasi dengan jelas`
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Pada Periode Validasi Sebelum Asesmen, aspek mana saja dalam Formulir FR.VA yang secara baku divalidasi?`,
+        opts: [
+          `Hanya aspek nomor 1 (Rencana Asesmen), 2 (Interpretasi Standar Kompetensi), dan 3 (Interpretasi Acuan Pembanding lainnya)`,
+          `Hanya aspek nomor 4 (Proses Asesmen), 5 (Metode), dan 6 (Perangkat Asesmen)`,
+          `Aspek nomor 7 (Bukti yang Dikumpulkan) dan 8 (Pengambilan Keputusan)`,
+          `Seluruh 8 aspek wajib dicentang sekaligus pada setiap periode`
+        ],
+        ans: 0,
+        exp: `Aturan baku modul menetapkan Periode Sebelum Asesmen memvalidasi aspek 1, 2, dan 3 agar kekurangan perangkat dan interpretasi standar dapat dicegah sebelum uji berlangsung.`
+      },
+      {
+        q: `Aspek nomor 4 (Proses Asesmen), 5 (Penyeleksian dan Penerapan Metode Asesmen), dan 6 (Penyeleksian dan Penerapan Perangkat Asesmen) divalidasi pada periode…`,
+        opts: [
+          `Sebelum Asesmen`,
+          `Saat Asesmen`,
+          `Setelah Asesmen`,
+          `Audit Eksternal Tahunan saja`
+        ],
+        ans: 1,
+        exp: `Periode Saat Asesmen berfokus pada aspek 4, 5, dan 6 untuk melihat kinerja asesor dan penerapan metode serta perangkat di lapangan.`
+      },
+      {
+        q: `Sedangkan pada Periode Setelah Asesmen, aspek validasi yang tepat pada formulir FR.VA adalah…`,
+        opts: [
+          `Aspek 1 dan 2`,
+          `Aspek 4, 5, dan 6`,
+          `Aspek 7 (Bukti-bukti yang Dikumpulkan) dan 8 (Pengambilan Keputusan)`,
+          `Aspek 3 dan 8`
+        ],
+        ans: 2,
+        exp: `Setelah asesmen selesai, validator memeriksa kualitas rekaman bukti yang terkumpul (aspek 7) serta akurasi dan konsistensi keputusan K/BK (aspek 8).`
+      },
+      {
+        q: `Dalam kaidah penulisan temuan validasi PLOR, huruf "O" merupakan singkatan dari…`,
+        opts: [
+          `Organisasi Penyelenggara TUK`,
+          `Objektif Evidence (bukti objektif atas ketidaksesuaian)`,
+          `Observasi Lapangan Langsung`,
+          `Opini Tim Validator`
+        ],
+        ans: 1,
+        exp: `PLOR terdiri dari Problem (aspek & VATM/VRFF), Lokasi, Objektif Evidence (fakta bukti temuan), dan Referensi acuan pembanding.`
+      },
+      {
+        q: `Apabila ditemukan Asesor belum menandatangani persetujuan dan kerahasiaan pada FR.AK-01, prinsip asesmen mana yang terutama terdampak?`,
+        opts: [
+          `Terkini`,
+          `Adil (Fairness)`,
+          `Memadai`,
+          `Asli`
+        ],
+        ans: 1,
+        exp: `Sesuai Contoh 2 pada modul, tidak ditandatanganinya persetujuan dan kerahasiaan pada FR.AK-01 melanggar prinsip Adil (Fairness) dan tidak sesuai unit M.74SPS03.090.1.`
+      },
+      {
+        q: `Pada FR.IA-02 Tugas Praktik Demonstrasi tidak dicantumkan alokasi waktu pengerjaan tugas. Unsur apakah yang belum dapat dipastikan?`,
+        opts: [
+          `Reliabilitas`,
+          `Keaslian bukti`,
+          `Keterkinian regulasi`,
+          `Fleksibilitas banding`
+        ],
+        ans: 0,
+        exp: `Sesuai Contoh 3 pada modul, ketiadaan waktu penyelesaian tugas membuat konsistensi antar-asesor/asesi (Reliabilitas) belum bisa dipastikan.`
+      },
+      {
+        q: `Berdasarkan materi Elemen 1, siapakah pihak relevan yang WAJIB ada dalam tim pelaksanaan validasi asesmen?`,
+        opts: [
+          `Validator independen eksternal`,
+          `Asesor kompetensi lain yang terlibat dalam pelaksanaan validasi`,
+          `Perwakilan kementerian teknis`,
+          `Asesi peserta uji`
+        ],
+        ans: 1,
+        exp: `Orang yang relevan yang harus/wajib ada adalah Asesor Kompetensi, sedangkan Lead Asesor, Manajer, Ahli K3/Bahasa, dan klien industri dipilih sesuai tujuan dan konteks.`
+      },
+      {
+        q: `Berapa frekuensi minimal pelaksanaan validasi dan implementasi tindak lanjut perbaikan oleh LSP menurut modul MKVA?`,
+        opts: [
+          `Minimal 5 tahun sekali saat perpanjangan lisensi`,
+          `Minimal 1 tahun sekali atau bila diperlukan (misal perubahan acuan pembanding), dengan sampling 1 asesi untuk 1 skema`,
+          `Setiap hari setelah sesi uji selesai`,
+          `Hanya jika ada keluhan banding dari asesi`
+        ],
+        ans: 1,
+        exp: `LSP menerapkan perubahan rekomendasi dan melaksanakan validasi minimal 1 tahun sekali (atau bila ada perubahan pedoman/acuan pembanding/peraturan) dengan sampling 1 asesi untuk 1 skema.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      exportScope: `frva`,
+      activeFbTab: `sebelum`,
+      fbSebelum: {},
+      fbSaat: {},
+      fbSetelah: {},
+      frva: {
+        periode: `sebelum`,
+        tanggal: `2026-12-31`,
+        tempat: ``,
+        namaSkema: ``,
+        nomorSkema: ``,
+        tim: ``,
+        tujuan: [],
+        konteks: [],
+        pendekatan: [],
+        hasilDiskusi: ``,
+        pihakChecked: [`asesor`],
+        pihakNames: {},
+        acuan: [],
+        dokumen: [],
+        komProaktif: true,
+        komListening: true,
+        komLainnya: false,
+        matrix: {}, // key: "rowNo_colKey" -> "V" | "X" | ""
+        findings: [
+          { temuan: ``, rekomendasi: `` }
+        ],
+        impl: [
+          { kegiatan: ``, waktu: ``, pj: `` }
+        ]
+      },
+      likChecklist: {},
+      quizAnswers: {}
+    };
+
+    let lastGeneratedPngDataUrl = ``;
+    let isInitializing = true;
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function initApp() {
+      checkLoginSession();
+      renderStaticChecklists();
+      renderFormBantuAll();
+      renderQuiz();
+      renderLikChecklist();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            mergeSavedState(saved);
+          } else {
+            loadScenarioData(`sebelum`, false);
+          }
+        } else {
+          loadScenarioData(`sebelum`, false);
+        }
+      } catch (e) {
+        loadScenarioData(`sebelum`, false);
+      }
+
+      isInitializing = false;
+      syncInputsFromState();
+      renderFrvaMatrix();
+      renderFindingsRows();
+      renderImplRows();
+      updateFormBantuBadges();
+      updatePlorPreview();
+      updateProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (saved.exportScope) appState.exportScope = saved.exportScope;
+      if (saved.activeFbTab) appState.activeFbTab = saved.activeFbTab;
+      if (saved.fbSebelum) appState.fbSebelum = saved.fbSebelum;
+      if (saved.fbSaat) appState.fbSaat = saved.fbSaat;
+      if (saved.fbSetelah) appState.fbSetelah = saved.fbSetelah;
+      if (saved.likChecklist) appState.likChecklist = saved.likChecklist;
+      if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+      if (saved.frva && typeof saved.frva === `object`) {
+        appState.frva = Object.assign({}, appState.frva, saved.frva);
+        if (!Array.isArray(appState.frva.findings) || appState.frva.findings.length === 0) {
+          appState.frva.findings = [{ temuan: ``, rekomendasi: `` }];
+        }
+        if (!Array.isArray(appState.frva.impl) || appState.frva.impl.length === 0) {
+          appState.frva.impl = [{ kegiatan: ``, waktu: ``, pj: `` }];
+        }
+      }
+    }
+
+    async function persistState() {
+      if (isInitializing) return;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in standalone preview
+      }
+    }
+
+    function saveAllState() {
+      const scopeEl = document.getElementById(`export-scope`);
+      if (scopeEl) appState.exportScope = scopeEl.value;
+
+      const tglEl = document.getElementById(`va-tanggal`);
+      if (tglEl) appState.frva.tanggal = tglEl.value;
+      const tmpEl = document.getElementById(`va-tempat`);
+      if (tmpEl) appState.frva.tempat = tmpEl.value;
+      const skmEl = document.getElementById(`va-nama-skema`);
+      if (skmEl) appState.frva.namaSkema = skmEl.value;
+      const nskEl = document.getElementById(`va-nomor-skema`);
+      if (nskEl) appState.frva.nomorSkema = nskEl.value;
+      const timEl = document.getElementById(`va-tim`);
+      if (timEl) appState.frva.tim = timEl.value;
+      const dskEl = document.getElementById(`va-hasil-diskusi`);
+      if (dskEl) appState.frva.hasilDiskusi = dskEl.value;
+
+      const kpEl = document.getElementById(`va-kom-proaktif`);
+      if (kpEl) appState.frva.komProaktif = kpEl.checked;
+      const klEl = document.getElementById(`va-kom-listening`);
+      if (klEl) appState.frva.komListening = klEl.checked;
+      const koEl = document.getElementById(`va-kom-lainnya`);
+      if (koEl) appState.frva.komLainnya = koEl.checked;
+
+      appState.frva.tujuan = getCheckedValues(`va-tujuan-cb`);
+      appState.frva.konteks = getCheckedValues(`va-konteks-cb`);
+      appState.frva.pendekatan = getCheckedValues(`va-pendekatan-cb`);
+      appState.frva.acuan = getCheckedValues(`va-acuan-cb`);
+      appState.frva.dokumen = getCheckedValues(`va-dokumen-cb`);
+
+      appState.frva.pihakChecked = [];
+      appState.frva.pihakNames = {};
+      FRVA_PIHAK_ITEMS.forEach(p => {
+        const cb = document.getElementById(`pihak-cb-${p.id}`);
+        const inp = document.getElementById(`pihak-name-${p.id}`);
+        if (cb && cb.checked) appState.frva.pihakChecked.push(p.id);
+        if (inp) appState.frva.pihakNames[p.id] = inp.value;
+      });
+
+      updateProgress();
+      persistState();
+    }
+
+    function getCheckedValues(cls) {
+      const boxes = document.querySelectorAll(`.` + cls);
+      const res = [];
+      boxes.forEach(b => { if (b.checked) res.push(b.value); });
+      return res;
+    }
+
+    function syncInputsFromState() {
+      const scopeEl = document.getElementById(`export-scope`);
+      if (scopeEl) scopeEl.value = appState.exportScope || `frva`;
+
+      const f = appState.frva;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ``; };
+      setVal(`va-tanggal`, f.tanggal);
+      setVal(`va-tempat`, f.tempat);
+      setVal(`va-nama-skema`, f.namaSkema);
+      setVal(`va-nomor-skema`, f.nomorSkema);
+      setVal(`va-tim`, f.tim);
+      setVal(`va-hasil-diskusi`, f.hasilDiskusi);
+
+      const kpEl = document.getElementById(`va-kom-proaktif`);
+      if (kpEl) kpEl.checked = !!f.komProaktif;
+      const klEl = document.getElementById(`va-kom-listening`);
+      if (klEl) klEl.checked = !!f.komListening;
+      const koEl = document.getElementById(`va-kom-lainnya`);
+      if (koEl) koEl.checked = !!f.komLainnya;
+
+      const setGroup = (cls, arr) => {
+        document.querySelectorAll(`.` + cls).forEach(cb => {
+          cb.checked = Array.isArray(arr) && arr.indexOf(cb.value) !== -1;
+        });
+      };
+      setGroup(`va-tujuan-cb`, f.tujuan);
+      setGroup(`va-konteks-cb`, f.konteks);
+      setGroup(`va-pendekatan-cb`, f.pendekatan);
+      setGroup(`va-acuan-cb`, f.acuan);
+      setGroup(`va-dokumen-cb`, f.dokumen);
+
+      FRVA_PIHAK_ITEMS.forEach(p => {
+        const cb = document.getElementById(`pihak-cb-${p.id}`);
+        const inp = document.getElementById(`pihak-name-${p.id}`);
+        if (cb) cb.checked = Array.isArray(f.pihakChecked) && f.pihakChecked.indexOf(p.id) !== -1;
+        if (inp) inp.value = (f.pihakNames && f.pihakNames[p.id]) ? f.pihakNames[p.id] : ``;
+      });
+
+      const pRadio = document.getElementById(`va-periode-${f.periode}`);
+      if (pRadio) pRadio.checked = true;
+      updatePeriodBanner();
+
+      switchFormBantu(appState.activeFbTab || `sebelum`, true);
+    }
+
+    // =========================================================================
+    // RENDER STATIC CHECKLISTS IN FR.VA SECTION 1 & LIK_1
+    // =========================================================================
+    function renderStaticChecklists() {
+      const renderBoxList = (containerId, items, cls) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = items.map(item => `
+          <label class="check-item">
+            <input type="checkbox" class="${cls}" value="${escapeAttr(item)}" onchange="saveAllState()">
+            <span>${escapeHtml(item)}</span>
+          </label>
+        `).join(``);
+      };
+
+      renderBoxList(`va-tujuan-list`, FRVA_TUJUAN_ITEMS, `va-tujuan-cb`);
+      renderBoxList(`va-konteks-list`, FRVA_KONTEKS_ITEMS, `va-konteks-cb`);
+      renderBoxList(`va-pendekatan-list`, FRVA_PENDEKATAN_ITEMS, `va-pendekatan-cb`);
+      renderBoxList(`va-acuan-list`, FRVA_ACUAN_ITEMS, `va-acuan-cb`);
+      renderBoxList(`va-dokumen-list`, FRVA_DOKUMEN_ITEMS, `va-dokumen-cb`);
+
+      const pihakEl = document.getElementById(`va-pihak-list`);
+      if (pihakEl) {
+        pihakEl.innerHTML = FRVA_PIHAK_ITEMS.map(p => `
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); align-items:center;">
+            <label class="check-item">
+              <input type="checkbox" id="pihak-cb-${p.id}" onchange="saveAllState()">
+              <span>${escapeHtml(p.label)}</span>
+            </label>
+            <input type="text" id="pihak-name-${p.id}" aria-label="Nama ${escapeAttr(p.label)}" placeholder="Nama personel…" oninput="saveAllState()" style="padding:0.35rem 0.5rem; font-size:0.875rem;">
+          </div>
+        `).join(``);
+      }
+    }
+
+    function renderLikChecklist() {
+      const tbody = document.getElementById(`lik-checklist-body`);
+      if (!tbody) return;
+      tbody.innerHTML = LIK_CHECKLIST_ITEMS.map((item, idx) => {
+        const val = appState.likChecklist[idx] || ``;
+        return `
+          <tr>
+            <td>${escapeHtml(item)}</td>
+            <td style="text-align:center;">
+              <button type="button" class="button button--secondary button--compact" onclick="toggleLik(${idx})">
+                ${val === `K` ? `Kompeten (K)` : (val === `BK` ? `Belum Kompeten (BK)` : `Pilih K / BK`)}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function toggleLik(idx) {
+      const cur = appState.likChecklist[idx] || ``;
+      appState.likChecklist[idx] = cur === `` ? `K` : (cur === `K` ? `BK` : ``);
+      renderLikChecklist();
+      persistState();
+    }
+
+    // =========================================================================
+    // PERIOD ENFORCEMENT & FR.VA MATRIX (STRICT 1-3 / 4-6 / 7-8 RULE)
+    // =========================================================================
+    function setVaPeriod(period) {
+      appState.frva.periode = period;
+      // Clear cells belonging to inactive periods so exported documents stay strictly compliant
+      ASPECT_PERIOD_MAP.forEach(asp => {
+        if (asp.period !== period) {
+          MATRIX_COLS.forEach(col => {
+            delete appState.frva.matrix[`${asp.no}_${col.key}`];
+          });
+        }
+      });
+      updatePeriodBanner();
+      renderFrvaMatrix();
+      saveAllState();
+    }
+
+    function updatePeriodBanner() {
+      const p = appState.frva.periode;
+      const badge = document.getElementById(`frva-active-period-badge`);
+      const text = document.getElementById(`frva-period-rule-text`);
+      if (p === `sebelum`) {
+        if (badge) badge.textContent = `PERIODE: SEBELUM ASESMEN`;
+        if (text) text.textContent = `Periode Sebelum Asesmen aktif — hanya Aspek 1 (Rencana Asesmen), Aspek 2 (Interpretasi Standar Kompetensi), dan Aspek 3 (Interpretasi Acuan Pembanding lainnya) yang divalidasi. Aspek 4–8 dinonaktifkan.`;
+      } else if (p === `saat`) {
+        if (badge) badge.textContent = `PERIODE: PADA SAAT ASESMEN`;
+        if (text) text.textContent = `Periode Saat Asesmen aktif — hanya Aspek 4 (Proses Asesmen), Aspek 5 (Penyeleksian & Penerapan Metode), dan Aspek 6 (Penyeleksian & Penerapan Perangkat) yang divalidasi. Aspek 1–3 dan 7–8 dinonaktifkan.`;
+      } else {
+        if (badge) badge.textContent = `PERIODE: SETELAH ASESMEN`;
+        if (text) text.textContent = `Periode Setelah Asesmen aktif — hanya Aspek 7 (Bukti-bukti yang Dikumpulkan) dan Aspek 8 (Pengambilan Keputusan) yang divalidasi. Aspek 1–6 dinonaktifkan.`;
+      }
+    }
+
+    function renderFrvaMatrix() {
+      const tbody = document.getElementById(`frva-matrix-body`);
+      if (!tbody) return;
+      const activePeriod = appState.frva.periode;
+
+      tbody.innerHTML = ASPECT_PERIOD_MAP.map(asp => {
+        const isActive = asp.period === activePeriod;
+        const rowClass = isActive ? `row-active` : `row-locked`;
+        const statusBadge = isActive
+          ? `<span class="status-tag status-tag--positive">${escapeHtml(asp.periodLabel)} (Aktif)</span>`
+          : `<span class="status-tag status-tag--muted">${escapeHtml(asp.periodLabel)}</span>`;
+
+        const cellsHtml = MATRIX_COLS.map(col => {
+          const cellKey = `${asp.no}_${col.key}`;
+          const val = isActive ? (appState.frva.matrix[cellKey] || ``) : ``;
+          const symbol = val === `V` ? `✓` : (val === `X` ? `✗` : `☐`);
+          const ariaTxt = `${asp.name} - ${col.group} ${col.title}: ${val === `V` ? `Memenuhi` : (val === `X` ? `Temuan` : `Belum dinilai`)}`;
+          return `
+            <td style="text-align:center;">
+              <button type="button"
+                class="matrix-cell-btn"
+                data-state="${val}"
+                ${isActive ? `` : `disabled`}
+                aria-label="${escapeAttr(ariaTxt)}"
+                onclick="cycleMatrixCell('${cellKey}')">${isActive ? symbol : `—`}</button>
+            </td>
+          `;
+        }).join(``);
+
+        return `
+          <tr class="${rowClass}">
+            <td class="num-col">${asp.no}.</td>
+            <td><strong>${escapeHtml(asp.name)}</strong>${isActive ? `` : ` <span style="font-size:0.8rem; color:var(--on-surface-variant);">(Dikunci)</span>`}</td>
+            <td>${statusBadge}</td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function cycleMatrixCell(cellKey) {
+      const cur = appState.frva.matrix[cellKey] || ``;
+      const next = cur === `` ? `V` : (cur === `V` ? `X` : ``);
+      if (next === ``) {
+        delete appState.frva.matrix[cellKey];
+      } else {
+        appState.frva.matrix[cellKey] = next;
+      }
+      renderFrvaMatrix();
+      updateProgress();
+      persistState();
+    }
+
+    function markActiveAspectsAllValid() {
+      const activePeriod = appState.frva.periode;
+      ASPECT_PERIOD_MAP.forEach(asp => {
+        if (asp.period === activePeriod) {
+          MATRIX_COLS.forEach(col => {
+            appState.frva.matrix[`${asp.no}_${col.key}`] = `V`;
+          });
+        }
+      });
+      renderFrvaMatrix();
+      updateProgress();
+      persistState();
+      showStatusBanner(`Seluruh aspek aktif pada periode ${getPeriodText(activePeriod)} ditandai Memenuhi (✓).`, `positive`);
+    }
+
+    // =========================================================================
+    // FINDINGS & IMPLEMENTATION DYNAMIC TABLES
+    // =========================================================================
+    function renderFindingsRows() {
+      const tbody = document.getElementById(`va-findings-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.frva.findings.map((row, idx) => `
+        <tr>
+          <td class="num-col">${idx + 1}.</td>
+          <td><textarea aria-label="Temuan Validasi nomor ${idx + 1}" placeholder="Tuliskan temuan dengan kaidah PLOR (Problem, Lokasi, Objektif Evidence, Referensi)..." oninput="updateFindingCell(${idx}, 'temuan', this.value)">${escapeHtml(row.temuan)}</textarea></td>
+          <td><textarea aria-label="Rekomendasi perbaikan nomor ${idx + 1}" placeholder="Tuliskan rekomendasi peningkatan praktik asesmen..." oninput="updateFindingCell(${idx}, 'rekomendasi', this.value)">${escapeHtml(row.rekomendasi)}</textarea></td>
+          <td class="no-print" style="text-align:center;">
+            <button type="button" class="button button--secondary button--compact" onclick="removeFindingRow(${idx})">Hapus</button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function updateFindingCell(idx, field, val) {
+      if (appState.frva.findings[idx]) {
+        appState.frva.findings[idx][field] = val;
+        persistState();
+      }
+    }
+
+    function addFindingRow() {
+      appState.frva.findings.push({ temuan: ``, rekomendasi: `` });
+      renderFindingsRows();
+      persistState();
+    }
+
+    function removeFindingRow(idx) {
+      if (appState.frva.findings.length <= 1) {
+        appState.frva.findings[0] = { temuan: ``, rekomendasi: `` };
+      } else {
+        appState.frva.findings.splice(idx, 1);
+      }
+      renderFindingsRows();
+      persistState();
+    }
+
+    function renderImplRows() {
+      const tbody = document.getElementById(`va-impl-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.frva.impl.map((row, idx) => `
+        <tr>
+          <td class="num-col">${idx + 1}.</td>
+          <td><input type="text" aria-label="Kegiatan perbaikan ${idx + 1}" value="${escapeAttr(row.kegiatan)}" placeholder="Kegiatan perbaikan sesuai rekomendasi..." oninput="updateImplCell(${idx}, 'kegiatan', this.value)"></td>
+          <td><input type="text" aria-label="Waktu penyelesaian ${idx + 1}" value="${escapeAttr(row.waktu)}" placeholder="Contoh: H+7 setelah validasi" oninput="updateImplCell(${idx}, 'waktu', this.value)"></td>
+          <td><input type="text" aria-label="Penanggung jawab ${idx + 1}" value="${escapeAttr(row.pj)}" placeholder="Contoh: Bagian Sertifikasi LSP" oninput="updateImplCell(${idx}, 'pj', this.value)"></td>
+          <td class="no-print" style="text-align:center;">
+            <button type="button" class="button button--secondary button--compact" onclick="removeImplRow(${idx})">Hapus</button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function updateImplCell(idx, field, val) {
+      if (appState.frva.impl[idx]) {
+        appState.frva.impl[idx][field] = val;
+        persistState();
+      }
+    }
+
+    function addImplRow() {
+      appState.frva.impl.push({ kegiatan: ``, waktu: ``, pj: `` });
+      renderImplRows();
+      persistState();
+    }
+
+    function removeImplRow(idx) {
+      if (appState.frva.impl.length <= 1) {
+        appState.frva.impl[0] = { kegiatan: ``, waktu: ``, pj: `` };
+      } else {
+        appState.frva.impl.splice(idx, 1);
+      }
+      renderImplRows();
+      persistState();
+    }
+
+    // =========================================================================
+    // 3 SCENARIO PRESETS (STRICTLY ENFORCING 1-3, 4-6, 7-8)
+    // =========================================================================
+    function loadScenario(period) {
+      loadScenarioData(period, true);
+      syncInputsFromState();
+      renderFrvaMatrix();
+      renderFindingsRows();
+      renderImplRows();
+      updateProgress();
+      persistState();
+      showStatusBanner(`Skenario Praktik ${getPeriodText(period)} dimuat. Hanya aspek baku periode ini yang aktif divalidasi.`, `positive`);
+    }
+
+    function loadScenarioData(period, markDirty) {
+      const f = appState.frva;
+      f.periode = period;
+      f.matrix = {};
+      f.tanggal = `2026-12-31`;
+      f.tempat = `TUK Sewaktu LSP — Ruang Sidang Validasi 1`;
+      f.namaSkema = `Okupasi Asesor Kompetensi / Sertifikasi Profesi`;
+      f.nomorSkema = `SKM-BNSP-2023-MKVA`;
+      f.pihakNames = {
+        asesor: `Bambang`,
+        lead: `Agus`,
+        manager: `Denok`,
+        ahli: `Ciko`,
+        koord: `Endang`,
+        industri: `Freddy`
+      };
+      f.komProaktif = true;
+      f.komListening = true;
+
+      if (period === `sebelum`) {
+        f.tim = `1. Agus (Lead Asesor)\n2. Bambang (Asesor Kompetensi)\n3. Ciko (Tenaga Ahli di bidangnya)`;
+        f.pihakChecked = [`asesor`, `lead`, `ahli`];
+        f.tujuan = [
+          `Bagian dari Proses Penjaminan Mutu Organisasi`,
+          `Mengevaluasi Kualitas Perangkat Asesmen`,
+          `Mengantisipasi Risiko dalam pelatihan & asesmen`
+        ];
+        f.konteks = [`Internal Organisasi`, `Dengan Kolega Asesor`];
+        f.pendekatan = [`Mengkaji perangkat asesmen`, `Pengujian lapangan dan uji coba perangkat asesmen`];
+        f.hasilDiskusi = `Disepakati validasi Sebelum Asesmen untuk mengevaluasi kualitas perangkat asesmen periode 1 tahun ke depan dengan mengkaji Aspek 1 (Rencana Asesmen), Aspek 2 (Interpretasi Standar Kompetensi), dan Aspek 3 (Interpretasi Acuan Pembanding lainnya).`;
+        f.acuan = [`Standar Kompetensi (SKKNI/SKKK/SKKI)`, `Skema Sertifikasi`, `SOP / IK`];
+        f.dokumen = [`Perangkat Asesmen (FR.IA / FR.MAPA)`, `Peraturan / Pedoman BNSP`];
+
+        // ONLY Aspects 1, 2, 3 populated!
+        [1, 2, 3].forEach(no => {
+          MATRIX_COLS.forEach(col => {
+            f.matrix[`${no}_${col.key}`] = `V`;
+          });
+        });
+        f.matrix[`1_pa_v`] = `X`;
+        f.matrix[`1_pa_r`] = `X`;
+        f.matrix[`3_ab_t`] = `X`;
+
+        f.findings = [
+          {
+            temuan: `Validitas rencana asesmen belum bisa dipastikan, terbukti pada FR.MAPA-01 elemen 2 belum menginterpretasikan seluruh unit kompetensi pada kelompok pekerjaan / skema sertifikasi, sehingga tidak sesuai dengan unit kompetensi M.74SPS03.088.2.`,
+            rekomendasi: `Melengkapi pemetaan seluruh unit kompetensi pada FR.MAPA-01 elemen 2 agar selaras dengan skema sertifikasi sebelum asesmen dimulai.`
+          },
+          {
+            temuan: `Reliabilitas rencana/perangkat asesmen belum bisa dipastikan, terbukti pada FR.IA-02 Tugas Praktik Demonstrasi belum dituliskan berapa waktu yang diperlukan untuk menyelesaikan tugas praktik demonstrasi, sehingga tidak sesuai unit M.74SPS03.088.2.`,
+            rekomendasi: `Menambahkan alokasi waktu pengerjaan tugas praktik demonstrasi secara eksplisit pada instruksi FR.IA-02.`
+          }
+        ];
+        f.impl = [
+          { kegiatan: `Revisi FR.MAPA-01 elemen 2 dan penambahan durasi waktu pada FR.IA-02`, waktu: `7 hari sebelum uji`, pj: `Agus & Tim Pengembang Perangkat` }
+        ];
+      } else if (period === `saat`) {
+        f.tim = `1. Agus (Lead Asesor)\n2. Bambang (Asesor Kompetensi)\n3. Denok (Manager / Supervisor)\n4. Endang (Koordinator Pelatihan)`;
+        f.pihakChecked = [`asesor`, `lead`, `manager`, `koord`];
+        f.tujuan = [
+          `Bagian dari Proses Penjaminan Mutu Organisasi`,
+          `Meningkatkan Kualitas Asesmen`,
+          `Memenuhi Persyaratan BNSP`
+        ];
+        f.konteks = [`Internal Organisasi`, `Dengan Kolega Asesor`];
+        f.pendekatan = [`Panel asesmen`, `Pertemuan moderasi`];
+        f.hasilDiskusi = `Disepakati validasi Pada Saat Asesmen untuk memastikan kinerja asesor, kepatuhan proses, penerapan metode, dan penggunaan perangkat berjalan sesuai standar dengan memvalidasi Aspek 4 (Proses Asesmen), Aspek 5 (Metode), dan Aspek 6 (Perangkat).`;
+        f.acuan = [`Standar Kompetensi (SKKNI/SKKK/SKKI)`, `SOP / IK`];
+        f.dokumen = [`Perangkat Asesmen (FR.IA / FR.MAPA)`, `Form Aplikasi (FR.APL.01 / FR.APL.02)`, `Bukti-bukti hasil asesmen (FR.AK / Portofolio)`];
+
+        // ONLY Aspects 4, 5, 6 populated!
+        [4, 5, 6].forEach(no => {
+          MATRIX_COLS.forEach(col => {
+            f.matrix[`${no}_${col.key}`] = `V`;
+          });
+        });
+        f.matrix[`4_pa_a`] = `X`;
+
+        f.findings = [
+          {
+            temuan: `Prinsip adil dalam proses asesmen belum bisa dipastikan, terbukti pada FR.AK-01 asesor belum menandatangani persetujuan dan menjaga kerahasiaan sebelum pengumpulan bukti dilaksanakan, sehingga tidak sesuai dengan unit kompetensi M.74SPS03.090.1, Melaksanakan Asesmen.`,
+            rekomendasi: `Mewajibkan asesor dan asesi menandatangani FR.AK-01 pada sesi konsultasi pra-asesmen serta melakukan pemeriksaan kelengkapan oleh pengawas TUK.`
+          }
+        ];
+        f.impl = [
+          { kegiatan: `Briefing asesor kompetensi tentang kelengkapan penandatanganan FR.AK-01 dan SOP Pra-Asesmen`, waktu: `Segera / Sebelum kloter berikutnya`, pj: `Denok & Endang (Bidang Sertifikasi LSP)` }
+        ];
+      } else {
+        f.tim = `1. Agus (Lead Asesor)\n2. Bambang (Asesor Kompetensi)\n3. Endang (Koordinator Pelatihan)\n4. Freddy (Anggota Asosiasi Industri / Profesi)`;
+        f.pihakChecked = [`asesor`, `lead`, `koord`, `industri`];
+        f.tujuan = [
+          `Memastikan Kesesuaian Bukti`,
+          `Bagian dari Proses Penjaminan Mutu Organisasi`,
+          `Meningkatkan Kualitas Asesmen`
+        ];
+        f.konteks = [`Internal Organisasi`, `Proses Lisensi / Re-lisensi`, `Dengan Kolega Asesor`];
+        f.pendekatan = [`Mengkaji bukti-bukti`, `Pertemuan moderasi`];
+        f.hasilDiskusi = `Disepakati validasi Setelah Asesmen (sampling 1 asesi per 1 skema) untuk meninjau efektivitas bukti dan konsistensi keputusan antar asesor pada Aspek 7 (Bukti-bukti yang Dikumpulkan) dan Aspek 8 (Pengambilan Keputusan).`;
+        f.acuan = [`Standar Kompetensi (SKKNI/SKKK/SKKI)`, `Skema Sertifikasi`, `SOP / IK`];
+        f.dokumen = [`Bukti-bukti hasil asesmen (FR.AK / Portofolio)`, `Perangkat Asesmen (FR.IA / FR.MAPA)`];
+
+        // ONLY Aspects 7, 8 populated!
+        [7, 8].forEach(no => {
+          MATRIX_COLS.forEach(col => {
+            f.matrix[`${no}_${col.key}`] = `V`;
+          });
+        });
+        f.matrix[`7_ab_m`] = `X`;
+        f.matrix[`8_pa_a`] = `X`;
+
+        f.findings = [
+          {
+            temuan: `Kecukupan (memadai) bukti-bukti yang dikumpulkan belum bisa dipastikan, terbukti pada rekaman FR.IA-03 pertanyaan pendukung observasi tidak mencatat jawaban ringkas asesi untuk dimensi kompetensi manajemen tugas, sehingga belum sesuai SOP Melaksanakan Asesmen.`,
+            rekomendasi: `Perbaikan pengelolaan rekaman dengan mewajibkan asesor mendokumentasikan ringkasan jawaban lisan asesi pada kolom pencatatan FR.IA-03.`
+          },
+          {
+            temuan: `Prinsip adil dalam pengambilan keputusan belum bisa dipastikan, terbukti pada rekaman FR.AK-02 dan FR.AK-03 belum tercatat umpan balik konstruktif bagi asesi yang mendapat rekomendasi BK, sehingga tidak sesuai unit M.74SPS03.090.1.`,
+            rekomendasi: `Menambahkan prosedur verifikasi kelengkapan kolom umpan balik dan rencana tindak lanjut pada FR.AK-02 sebelum laporan FR.AK-05 diserahkan ke LSP.`
+          }
+        ];
+        f.impl = [
+          { kegiatan: `Pelatihan penyegaran pencatatan bukti FR.IA-03 & verifikasi umpan balik FR.AK-02/03`, waktu: `14 hari setelah rapat moderasi`, pj: `Freddy & Manajer Mutu LSP` }
+        ];
+      }
+    }
+
+    function resetFrvaForm(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`button--danger-armed`);
+        btn.textContent = `Klik lagi untuk mengosongkan`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`button--danger-armed`);
+            btn.textContent = `Kosongkan FR.VA`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`button--danger-armed`);
+      btn.textContent = `Kosongkan FR.VA`;
+
+      const curPeriod = appState.frva.periode || `sebelum`;
+      appState.frva = {
+        periode: curPeriod,
+        tanggal: ``,
+        tempat: ``,
+        namaSkema: ``,
+        nomorSkema: ``,
+        tim: ``,
+        tujuan: [],
+        konteks: [],
+        pendekatan: [],
+        hasilDiskusi: ``,
+        pihakChecked: [`asesor`],
+        pihakNames: {},
+        acuan: [],
+        dokumen: [],
+        komProaktif: false,
+        komListening: false,
+        komLainnya: false,
+        matrix: {},
+        findings: [{ temuan: ``, rekomendasi: `` }],
+        impl: [{ kegiatan: ``, waktu: ``, pj: `` }]
+      };
+      syncInputsFromState();
+      renderFrvaMatrix();
+      renderFindingsRows();
+      renderImplRows();
+      updateProgress();
+      persistState();
+      showStatusBanner(`Isian Formulir FR.VA telah dikosongkan.`, `warning`);
+    }
+
+    // =========================================================================
+    // FORM BANTU (SEBELUM, SAAT, SETELAH)
+    // =========================================================================
+    function switchFormBantu(tab, skipPersist) {
+      appState.activeFbTab = tab;
+      [`sebelum`, `saat`, `setelah`].forEach(t => {
+        const panel = document.getElementById(`fb-panel-${t}`);
+        const btn = document.getElementById(`btn-fb-${t}`);
+        if (panel) panel.style.display = (t === tab) ? `block` : `none`;
+        if (btn) btn.classList.toggle(`is-active`, t === tab);
+      });
+      updateFormBantuSummary();
+      if (!skipPersist) persistState();
+    }
+
+    function renderFormBantuAll() {
+      renderFormBantuYaTidak(`fb-panel-sebelum`, FB_SEBELUM_ITEMS, `fbSebelum`);
+      renderFormBantuSaat(`fb-panel-saat`, FB_SAAT_ITEMS, `fbSaat`);
+      renderFormBantuYaTidak(`fb-panel-setelah`, FB_SETELAH_ITEMS, `fbSetelah`);
+    }
+
+    function renderFormBantuYaTidak(containerId, items, stateKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const store = appState[stateKey] || {};
+
+      const rows = items.map((item, idx) => {
+        const rec = store[item.id] || { ans: ``, note: `` };
+        return `
+          <tr>
+            <td class="num-col">${idx + 1}.</td>
+            <td>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--tertiary); text-transform:uppercase;">${escapeHtml(item.cat)} · Aspek: ${escapeHtml(item.aspect)}</div>
+              <div style="margin-top:2px;">${escapeHtml(item.q)}</div>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-top:2px;">Periksa: ${escapeHtml(item.check)}</div>
+            </td>
+            <td style="width:150px;">
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="button button--compact ${rec.ans === `Ya` ? `` : `button--secondary`}" onclick="setFbYaTidak('${stateKey}', '${item.id}', 'Ya')">Ya (✓)</button>
+                <button type="button" class="button button--compact ${rec.ans === `Tidak` ? `button--danger-armed` : `button--secondary`}" onclick="setFbYaTidak('${stateKey}', '${item.id}', 'Tidak')">Tidak (✗)</button>
+              </div>
+              ${rec.ans === `Tidak` ? `<button type="button" class="button button--secondary button--compact" style="margin-top:4px; width:100%;" onclick="sendFbToPlor('${escapeAttr(item.aspect)}', '${escapeAttr(item.loc)}', '${escapeAttr(item.q)}')">Kirim ke PLOR</button>` : ``}
+            </td>
+            <td style="width:220px;">
+              <input type="text" aria-label="Catatan item ${idx + 1}" value="${escapeAttr(rec.note || ``)}" placeholder="Catatan temuan / dokumen..." oninput="setFbNote('${stateKey}', '${item.id}', this.value)">
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="table-scroll">
+          <table class="table-bordered">
+            <thead>
+              <tr>
+                <th class="num-col">No</th>
+                <th>Pertanyaan Evaluasi Aturan Bukti &amp; Prinsip Asesmen</th>
+                <th>Pemenuhan</th>
+                <th>Keterangan / Catatan</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderFormBantuSaat(containerId, items, stateKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const store = appState[stateKey] || {};
+      const obsKeys = [`ab_v`, `ab_a`, `ab_t`, `ab_m`, `pa_v`, `pa_r`, `pa_f`, `pa_a`];
+      const obsLabels = [`V`, `A`, `T`, `M`, `V`, `R`, `Fle`, `Fai`];
+
+      const rows = items.map(item => {
+        const rec = store[item.id] || { obs: {}, note: `` };
+        const obsBtns = obsKeys.map((k, i) => {
+          const v = (rec.obs && rec.obs[k]) ? rec.obs[k] : ``;
+          const sym = v === `V` ? `✓` : (v === `X` ? `✗` : `☐`);
+          return `
+            <td style="text-align:center;">
+              <button type="button" class="matrix-cell-btn" data-state="${v}" style="width:32px; height:32px; font-size:0.8125rem;" aria-label="Observasi ${item.code} ${obsLabels[i]}" onclick="cycleFbSaatObs('${item.id}', '${k}')">${sym}</button>
+            </td>
+          `;
+        }).join(``);
+
+        return `
+          <tr>
+            <td class="num-col">${escapeHtml(item.code)}</td>
+            <td>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--tertiary); text-transform:uppercase;">${escapeHtml(item.group)} · ${escapeHtml(item.aspect)}</div>
+              <div style="margin-top:2px;">${escapeHtml(item.text)}</div>
+            </td>
+            <td>
+              <input type="text" aria-label="Komentar observasi ${item.code}" value="${escapeAttr(rec.note || ``)}" placeholder="Catatan observasi saat asesmen..." oninput="setFbNote('${stateKey}', '${item.id}', this.value)">
+            </td>
+            ${obsBtns}
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="table-scroll">
+          <table class="table-bordered">
+            <thead>
+              <tr>
+                <th rowspan="2" class="num-col">No</th>
+                <th rowspan="2">Aspek Kegiatan Validasi Saat Pelaksanaan Asesmen (Tabel 7)</th>
+                <th rowspan="2" style="width:200px;">Komentar</th>
+                <th colspan="4" style="text-align:center;">Aturan Bukti</th>
+                <th colspan="4" style="text-align:center;">Prinsip Asesmen</th>
+              </tr>
+              <tr>
+                <th style="text-align:center;">V</th>
+                <th style="text-align:center;">A</th>
+                <th style="text-align:center;">T</th>
+                <th style="text-align:center;">M</th>
+                <th style="text-align:center;">V</th>
+                <th style="text-align:center;">R</th>
+                <th style="text-align:center;">Fle</th>
+                <th style="text-align:center;">Fai</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setFbYaTidak(stateKey, id, val) {
+      if (!appState[stateKey][id]) appState[stateKey][id] = { ans: ``, note: `` };
+      appState[stateKey][id].ans = (appState[stateKey][id].ans === val) ? `` : val;
+      renderFormBantuAll();
+      updateFormBantuBadges();
+      updateFormBantuSummary();
+      updateProgress();
+      persistState();
+    }
+
+    function cycleFbSaatObs(id, colKey) {
+      if (!appState.fbSaat[id]) appState.fbSaat[id] = { obs: {}, note: `` };
+      if (!appState.fbSaat[id].obs) appState.fbSaat[id].obs = {};
+      const cur = appState.fbSaat[id].obs[colKey] || ``;
+      appState.fbSaat[id].obs[colKey] = cur === `` ? `V` : (cur === `V` ? `X` : ``);
+      renderFormBantuSaat(`fb-panel-saat`, FB_SAAT_ITEMS, `fbSaat`);
+      updateFormBantuBadges();
+      updateFormBantuSummary();
+      updateProgress();
+      persistState();
+    }
+
+    function setFbNote(stateKey, id, val) {
+      if (!appState[stateKey][id]) appState[stateKey][id] = {};
+      appState[stateKey][id].note = val;
+      persistState();
+    }
+
+    function updateFormBantuBadges() {
+      const cSb = FB_SEBELUM_ITEMS.filter(i => appState.fbSebelum[i.id] && appState.fbSebelum[i.id].ans).length;
+      const cSt = FB_SAAT_ITEMS.filter(i => appState.fbSaat[i.id] && appState.fbSaat[i.id].obs && Object.values(appState.fbSaat[i.id].obs).some(v => v)).length;
+      const cSl = FB_SETELAH_ITEMS.filter(i => appState.fbSetelah[i.id] && appState.fbSetelah[i.id].ans).length;
+
+      const b1 = document.getElementById(`badge-fb-sebelum`);
+      const b2 = document.getElementById(`badge-fb-saat`);
+      const b3 = document.getElementById(`badge-fb-setelah`);
+      if (b1) b1.textContent = `${cSb}/${FB_SEBELUM_ITEMS.length}`;
+      if (b2) b2.textContent = `${cSt}/${FB_SAAT_ITEMS.length}`;
+      if (b3) b3.textContent = `${cSl}/${FB_SETELAH_ITEMS.length}`;
+    }
+
+    function updateFormBantuSummary() {
+      const el = document.getElementById(`fb-summary-text`);
+      if (!el) return;
+      const tab = appState.activeFbTab;
+      if (tab === `sebelum`) {
+        const ya = FB_SEBELUM_ITEMS.filter(i => appState.fbSebelum[i.id] && appState.fbSebelum[i.id].ans === `Ya`).length;
+        const tidak = FB_SEBELUM_ITEMS.filter(i => appState.fbSebelum[i.id] && appState.fbSebelum[i.id].ans === `Tidak`).length;
+        el.textContent = `Form Bantu Sebelum Asesmen (Aspek 1–3): ${ya} Memenuhi (Ya), ${tidak} Temuan (Tidak), dari total ${FB_SEBELUM_ITEMS.length} butir.`;
+      } else if (tab === `saat`) {
+        const done = FB_SAAT_ITEMS.filter(i => appState.fbSaat[i.id] && appState.fbSaat[i.id].obs && Object.values(appState.fbSaat[i.id].obs).some(v => v)).length;
+        el.textContent = `Form Bantu Saat Asesmen (Aspek 4–6): ${done} dari ${FB_SAAT_ITEMS.length} indikator pelaksanaan telah diobservasi.`;
+      } else {
+        const ya = FB_SETELAH_ITEMS.filter(i => appState.fbSetelah[i.id] && appState.fbSetelah[i.id].ans === `Ya`).length;
+        const tidak = FB_SETELAH_ITEMS.filter(i => appState.fbSetelah[i.id] && appState.fbSetelah[i.id].ans === `Tidak`).length;
+        el.textContent = `Form Bantu Setelah Asesmen (Aspek 7–8): ${ya} Memenuhi (Ya), ${tidak} Temuan (Tidak), dari total ${FB_SETELAH_ITEMS.length} butir.`;
+      }
+    }
+
+    function sendFbToPlor(aspect, loc, qText) {
+      const aspSel = document.getElementById(`plor-aspek`);
+      const locInp = document.getElementById(`plor-lokasi`);
+      const evInp = document.getElementById(`plor-evidence`);
+      if (aspSel) aspSel.value = aspect;
+      if (locInp) locInp.value = loc;
+      if (evInp) evInp.value = `belum terpenuhinya kriteria: ${qText.replace(/\?$/, ``).toLowerCase()}`;
+      updatePlorPreview();
+      const target = document.getElementById(`plor-builder`);
+      if (target) target.scrollIntoView({ behavior: `smooth` });
+      showStatusBanner(`Draf temuan disalin ke Penyusun PLOR. Lengkapi rincian lalu klik Kirim ke FR.VA.`, `positive`);
+    }
+
+    // =========================================================================
+    // PLOR BUILDER
+    // =========================================================================
+    function applyRekomPreset() {
+      const sel = document.getElementById(`plor-rekom-preset`);
+      const txt = document.getElementById(`plor-rekom-text`);
+      if (sel && txt) {
+        txt.value = `${sel.value} (Sesuaikan detail tindakan perbaikan pada dokumen terkait.)`;
+      }
+      updatePlorPreview();
+    }
+
+    function updatePlorPreview() {
+      const asp = (document.getElementById(`plor-aspek`) || {}).value || ``;
+      const unsur = (document.getElementById(`plor-unsur`) || {}).value || ``;
+      const loc = (document.getElementById(`plor-lokasi`) || {}).value || ``;
+      const ev = (document.getElementById(`plor-evidence`) || {}).value || ``;
+      const ref = (document.getElementById(`plor-ref`) || {}).value || ``;
+      const prev = document.getElementById(`plor-preview`);
+      if (!prev) return;
+      prev.textContent = `${unsur} pada aspek ${asp} belum bisa dipastikan, terbukti pada ${loc} ${ev}, sehingga belum sesuai dengan ${ref}.`;
+    }
+
+    function appendPlorToFrva() {
+      const prev = document.getElementById(`plor-preview`);
+      const rek = document.getElementById(`plor-rekom-text`);
+      if (!prev) return;
+      const temuanText = prev.textContent.trim();
+      const rekomText = rek ? rek.value.trim() : ``;
+
+      // Replace first empty row if available, else push
+      if (appState.frva.findings.length === 1 && !appState.frva.findings[0].temuan.trim() && !appState.frva.findings[0].rekomendasi.trim()) {
+        appState.frva.findings[0] = { temuan: temuanText, rekomendasi: rekomText };
+      } else {
+        appState.frva.findings.push({ temuan: temuanText, rekomendasi: rekomText });
+      }
+      renderFindingsRows();
+      persistState();
+      showStatusBanner(`Temuan PLOR dan rekomendasi berhasil ditambahkan ke Bagian 3 Formulir FR.VA.`, `positive`);
+    }
+
+    // =========================================================================
+    // QUIZ EVALUASI TEORI
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let correctCount = 0;
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const chosen = appState.quizAnswers[idx];
+        const hasChosen = typeof chosen === `number`;
+        if (hasChosen && chosen === q.ans) correctCount++;
+
+        const optsHtml = q.opts.map((opt, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasChosen) {
+            if (oIdx === q.ans) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        const feedbackHtml = hasChosen ? `
+          <div class="inset ${chosen === q.ans ? `inset--positive` : `inset--error`}" style="margin-top:var(--space-sm);">
+            <strong>${chosen === q.ans ? `Jawaban Tepat.` : `Kurang Tepat.`}</strong> ${escapeHtml(q.exp)}
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-card">
+            <div style="font-weight:700;">${idx + 1}. ${escapeHtml(q.q)}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const scoreEl = document.getElementById(`quiz-score-value`);
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Benar`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      updateProgress();
+      persistState();
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgress();
+      persistState();
+      showStatusBanner(`Jawaban evaluasi teori telah direset.`, `warning`);
+    }
+
+    // =========================================================================
+    // PROGRESS INDICATOR
+    // =========================================================================
+    function updateProgress() {
+      const activePeriod = appState.frva.periode;
+      const activeRows = ASPECT_PERIOD_MAP.filter(a => a.period === activePeriod);
+      const totalMatrixCells = activeRows.length * MATRIX_COLS.length;
+      const filledMatrixCells = activeRows.reduce((acc, asp) => {
+        return acc + MATRIX_COLS.filter(c => appState.frva.matrix[`${asp.no}_${c.key}`]).length;
+      }, 0);
+
+      const quizDone = Object.keys(appState.quizAnswers).length;
+      const fbDone = FB_SEBELUM_ITEMS.filter(i => appState.fbSebelum[i.id] && appState.fbSebelum[i.id].ans).length
+        + FB_SAAT_ITEMS.filter(i => appState.fbSaat[i.id] && appState.fbSaat[i.id].obs && Object.values(appState.fbSaat[i.id].obs).some(v => v)).length
+        + FB_SETELAH_ITEMS.filter(i => appState.fbSetelah[i.id] && appState.fbSetelah[i.id].ans).length;
+      const fbTotal = FB_SEBELUM_ITEMS.length + FB_SAAT_ITEMS.length + FB_SETELAH_ITEMS.length;
+
+      const matrixRatio = totalMatrixCells > 0 ? (filledMatrixCells / totalMatrixCells) : 0;
+      const quizRatio = quizDone / QUIZ_QUESTIONS.length;
+      const fbRatio = fbDone / fbTotal;
+      const pct = Math.round(((matrixRatio * 0.4) + (quizRatio * 0.35) + (fbRatio * 0.25)) * 100);
+
+      const pctEl = document.getElementById(`progress-pct-text`);
+      const barEl = document.getElementById(`progress-bar-fill`);
+      const detEl = document.getElementById(`progress-detail-text`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (detEl) detEl.textContent = `Matriks FR.VA: ${filledMatrixCells}/${totalMatrixCells} sel · Form Bantu: ${fbDone}/${fbTotal} · Evaluasi: ${quizDone}/${QUIZ_QUESTIONS.length}`;
+    }
+
+    // =========================================================================
+    // PRINT & EXPORT: PRINT, PDF, WORD (.doc), IMAGE (.png)
+    // =========================================================================
+    function updatePrintMetadata() {
+      const scopeEl = document.getElementById(`export-scope`);
+      const scope = scopeEl ? scopeEl.value : `frva`;
+      document.body.dataset.printScope = scope;
+      const metaEl = document.getElementById(`print-meta-line`);
+      if (metaEl) {
+        metaEl.textContent = `Periode: ${getPeriodText(appState.frva.periode)} | Skema: ${appState.frva.namaSkema || `-`} | Tanggal: ${appState.frva.tanggal || `-`}`;
+      }
+    }
+
+    function handlePrint() {
+      updatePrintMetadata();
+      showStatusBanner(`Membuka dialog cetak dokumen (${appState.exportScope === `frva` ? `Formulir FR.VA` : `Seluruh Modul`}).`, `positive`);
+      window.print();
+    }
+
+    function handleExportPDF() {
+      updatePrintMetadata();
+      showStatusBanner(`Dialog cetak dibuka untuk ekspor PDF: pilih tujuan "Simpan sebagai PDF" (Save as PDF) pada jendela cetak browser.`, `positive`);
+      window.print();
+    }
+
+    function handleExportWord() {
+      const scopeEl = document.getElementById(`export-scope`);
+      const scope = scopeEl ? scopeEl.value : `frva`;
+      const f = appState.frva;
+      const activePeriod = f.periode;
+
+      const selectedTujuan = (f.tujuan || []).join(`, `) || `-`;
+      const selectedKonteks = (f.konteks || []).join(`, `) || `-`;
+      const selectedPendekatan = (f.pendekatan || []).join(`, `) || `-`;
+      const selectedAcuan = (f.acuan || []).join(`, `) || `-`;
+      const selectedDokumen = (f.dokumen || []).join(`, `) || `-`;
+      const pihakTxt = FRVA_PIHAK_ITEMS
+        .filter(p => (f.pihakChecked || []).indexOf(p.id) !== -1)
+        .map(p => `${p.label}${f.pihakNames && f.pihakNames[p.id] ? ` (${f.pihakNames[p.id]})` : ``}`)
+        .join(`; `) || `-`;
+
+      const matrixRowsHtml = ASPECT_PERIOD_MAP.map(asp => {
+        const isActive = asp.period === activePeriod;
+        const cells = MATRIX_COLS.map(col => {
+          if (!isActive) return `<td style="text-align:center; background:#f3f2f1; color:#505a5f;">—</td>`;
+          const v = f.matrix[`${asp.no}_${col.key}`] || ``;
+          const sym = v === `V` ? `V` : (v === `X` ? `X` : `☐`);
+          return `<td style="text-align:center; font-weight:bold;">${sym}</td>`;
+        }).join(``);
+        return `
+          <tr>
+            <td>${asp.no}.</td>
+            <td><strong>${escapeHtml(asp.name)}</strong><br><small>${isActive ? `Aktif: ${asp.periodLabel}` : `Non-aktif (${asp.periodLabel})`}</small></td>
+            ${cells}
+          </tr>
+        `;
+      }).join(``);
+
+      const findingsHtml = (f.findings || []).map((r, i) => `
+        <tr><td>${i + 1}.</td><td>${escapeHtml(r.temuan || `-`)}</td><td>${escapeHtml(r.rekomendasi || `-`)}</td></tr>
+      `).join(``);
+
+      const implHtml = (f.impl || []).map((r, i) => `
+        <tr><td>${i + 1}.</td><td>${escapeHtml(r.kegiatan || `-`)}</td><td>${escapeHtml(r.waktu || `-`)}</td><td>${escapeHtml(r.pj || `-`)}</td></tr>
+      `).join(``);
+
+      let extraModuleHtml = ``;
+      if (scope === `all`) {
+        extraModuleHtml = `
+          <h2>Ringkasan Pengetahuan Modul MKVA (M.74SPS03.095.1)</h2>
+          <p><strong>Aturan Baku Aspek Validasi per Periode:</strong> (1) Sebelum Asesmen hanya memvalidasi aspek 1–3; (2) Saat Asesmen hanya memvalidasi aspek 4–6; (3) Setelah Asesmen hanya memvalidasi aspek 7–8.</p>
+          <p><strong>Prinsip Asesmen (VRFF):</strong> Valid, Reliabel, Fleksibel, Adil (Fairness).</p>
+          <p><strong>Aturan Bukti (VATM):</strong> Valid, Asli, Terkini, Memadai.</p>
+          <p><strong>Kaidah PLOR:</strong> Problem (aspek &amp; VATM/VRFF), Lokasi, Objektif Evidence, dan Referensi.</p>
+          <hr>
+        `;
+      }
+
+      const wordHtml = `
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            @page { size: A4; margin: 1.8cm; }
+            body { font-family: Arial, sans-serif; font-size: 10.5pt; color: #0b0c0c; line-height: 1.45; }
+            h1 { font-size: 15pt; color: #162e51; border-bottom: 3px solid #162e51; padding-bottom: 6px; }
+            h2 { font-size: 12pt; background: #162e51; color: #ffffff; padding: 6px 10px; margin-top: 14px; }
+            table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+            th, td { border: 1px solid #0b0c0c; padding: 5px 7px; vertical-align: top; font-size: 9.5pt; }
+            th { background: #f3f2f1; }
+          </style>
+        </head>
+        <body>
+          <h1>FR.VA — MEMBERIKAN KONTRIBUSI DALAM VALIDASI ASESMEN (M.74SPS03.095.1)</h1>
+          ${extraModuleHtml}
+          <table>
+            <tr><th style="width:24%;">Hari / Tanggal</th><td>${escapeHtml(f.tanggal || `-`)}</td><th style="width:22%;">Tempat / TUK</th><td>${escapeHtml(f.tempat || `-`)}</td></tr>
+            <tr><th>Nama Skema</th><td>${escapeHtml(f.namaSkema || `-`)}</td><th>Nomor Skema</th><td>${escapeHtml(f.nomorSkema || `-`)}</td></tr>
+            <tr><th>Periode Validasi</th><td><strong>${escapeHtml(getPeriodText(f.periode))}</strong></td><th>Tim Validasi</th><td>${escapeHtml(f.tim || `-`).replace(/\n/g, `<br>`)}</td></tr>
+          </table>
+
+          <h2>1. Menyiapkan Proses Validasi</h2>
+          <table>
+            <tr><th style="width:28%;">Tujuan dan Fokus</th><td>${escapeHtml(selectedTujuan)}</td></tr>
+            <tr><th>Konteks Validasi</th><td>${escapeHtml(selectedKonteks)}</td></tr>
+            <tr><th>Pendekatan Validasi</th><td>${escapeHtml(selectedPendekatan)}</td></tr>
+            <tr><th>Hasil Konfirmasi/Diskusi</th><td>${escapeHtml(f.hasilDiskusi || `-`)}</td></tr>
+            <tr><th>Orang yang Relevan</th><td>${escapeHtml(pihakTxt)}</td></tr>
+            <tr><th>Acuan Pembanding</th><td>${escapeHtml(selectedAcuan)}</td></tr>
+            <tr><th>Dokumen Terkait</th><td>${escapeHtml(selectedDokumen)}</td></tr>
+          </table>
+
+          <h2>2. Memberikan Kontribusi dalam Proses Validasi</h2>
+          <p><strong>Komunikasi:</strong> ${f.komProaktif ? `Pro Aktif; ` : ``}${f.komListening ? `Active Listening; ` : ``}${f.komLainnya ? `Komunikasi Digital` : ``}</p>
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">No</th>
+                <th rowspan="2">Aspek Dalam Kegiatan Validasi</th>
+                <th colspan="4" style="text-align:center;">Aturan Bukti</th>
+                <th colspan="4" style="text-align:center;">Prinsip Asesmen</th>
+              </tr>
+              <tr>
+                <th>V</th><th>A</th><th>T</th><th>M</th>
+                <th>V</th><th>R</th><th>F</th><th>F</th>
+              </tr>
+            </thead>
+            <tbody>${matrixRowsHtml}</tbody>
+          </table>
+
+          <h2>3. Memberikan Kontribusi untuk Hasil Validasi</h2>
+          <table>
+            <thead><tr><th>No</th><th>Temuan Validasi (PLOR)</th><th>Rekomendasi Meningkatkan Praktik Asesmen</th></tr></thead>
+            <tbody>${findingsHtml}</tbody>
+          </table>
+          <table>
+            <thead><tr><th>No</th><th>Kegiatan Perbaikan</th><th>Waktu Penyelesaian</th><th>Penanggung Jawab</th></tr></thead>
+            <tbody>${implHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const fileName = scope === `all` ? `Modul_dan_FRVA_MKVA_M.74SPS03.095.1.doc` : `Formulir_FRVA_MKVA_${activePeriod}.doc`;
+      const blob = new Blob([`\ufeff`, wordHtml], { type: `application/msword;charset=utf-8` });
+      triggerBlobDownload(blob, fileName);
+      showStatusBanner(`Berkas Word (${fileName}) telah diunduh.`, `positive`);
+    }
+
+    function handleExportImage() {
+      const dataUrl = generateFrvaPngDataUrl();
+      lastGeneratedPngDataUrl = dataUrl;
+      const previewPanel = document.getElementById(`png-preview-panel`);
+      const previewImg = document.getElementById(`png-preview-img`);
+      if (previewImg) previewImg.src = dataUrl;
+      if (previewPanel) previewPanel.classList.add(`is-visible`);
+
+      downloadGeneratedPng();
+      showStatusBanner(`Gambar Formulir FR.VA (.png) berhasil diekspor dan pratinjau ditampilkan di bawah header.`, `positive`);
+    }
+
+    function downloadGeneratedPng() {
+      if (!lastGeneratedPngDataUrl) return;
+      const fileName = `FR_VA_MKVA_${appState.frva.periode}.png`;
+      const base64 = lastGeneratedPngDataUrl.replace(/^data:image\/png;base64,/, ``);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: fileName
+        });
+      }
+
+      // Also trigger standard blob download for direct browser usage
+      try {
+        const bin = atob(base64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const blob = new Blob([arr], { type: `image/png` });
+        triggerBlobDownload(blob, fileName);
+      } catch (e) {
+        // Ignore if blocked
+      }
+    }
+
+    function closePngPreview() {
+      const previewPanel = document.getElementById(`png-preview-panel`);
+      if (previewPanel) previewPanel.classList.remove(`is-visible`);
+    }
+
+    function generateFrvaPngDataUrl() {
+      const styles = getComputedStyle(document.documentElement);
+      const cBg = styles.getPropertyValue(`--background`).trim() || `#ffffff`;
+      const cLow = styles.getPropertyValue(`--surface-container-low`).trim() || `#f3f2f1`;
+      const cInk = styles.getPropertyValue(`--on-surface`).trim() || `#0b0c0c`;
+      const cMuted = styles.getPropertyValue(`--on-surface-variant`).trim() || `#505a5f`;
+      const cPrimary = styles.getPropertyValue(`--primary`).trim() || `#162e51`;
+      const cPos = styles.getPropertyValue(`--positive`).trim() || `#00703c`;
+      const cPosBg = styles.getPropertyValue(`--positive-container`).trim() || `#e6f4ec`;
+      const cErr = styles.getPropertyValue(`--error`).trim() || `#d4351c`;
+      const cErrBg = styles.getPropertyValue(`--error-container`).trim() || `#fde8e5`;
+      const cLine = styles.getPropertyValue(`--outline-variant`).trim() || `#b1b4b6`;
+
+      const f = appState.frva;
+      const activePeriod = f.periode;
+
+      const W = 1240;
+      const pad = 56;
+      const contentW = W - pad * 2;
+
+      // Measure dynamic height
+      const canvas = document.createElement(`canvas`);
+      const ctx = canvas.getContext(`2d`);
+      canvas.width = W;
+      canvas.height = 2000;
+
+      const wrapTextLines = (text, maxW, font) => {
+        ctx.font = font;
+        const words = String(text || `-`).split(/\s+/);
+        const lines = [];
+        let cur = ``;
+        words.forEach(w => {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        });
+        if (cur) lines.push(cur);
+        return lines.length ? lines : [`-`];
+      };
+
+      const findingsBlocks = (f.findings || []).map((r) => {
+        const tLines = wrapTextLines(r.temuan || `-`, 490, `15px "Public Sans", sans-serif`);
+        const rLines = wrapTextLines(r.rekomendasi || `-`, 490, `15px "Public Sans", sans-serif`);
+        const maxLines = Math.max(tLines.length, rLines.length);
+        return { tLines, rLines, h: Math.max(44, maxLines * 21 + 18) };
+      });
+
+      const findingsTotalH = findingsBlocks.reduce((s, b) => s + b.h, 0);
+      const totalH = Math.max(1540, 1140 + findingsTotalH + 160);
+      canvas.height = totalH;
+
+      // Fill background
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // Top 8px primary bar
+      ctx.fillStyle = cPrimary;
+      ctx.fillRect(0, 0, W, 10);
+
+      let y = 44;
+      ctx.fillStyle = cMuted;
+      ctx.font = `700 14px "Public Sans", sans-serif`;
+      ctx.fillText(`UNIT KOMPETENSI M.74SPS03.095.1 — LEMBAR KERJA VALIDASI ASESMEN`, pad, y);
+
+      y += 34;
+      ctx.fillStyle = cInk;
+      ctx.font = `800 26px "Public Sans", sans-serif`;
+      ctx.fillText(`FR.VA — MEMBERIKAN KONTRIBUSI DALAM VALIDASI ASESMEN`, pad, y);
+
+      y += 18;
+      ctx.fillStyle = cInk;
+      ctx.fillRect(pad, y, contentW, 2);
+
+      // Metadata Box
+      y += 18;
+      ctx.fillStyle = cLow;
+      ctx.fillRect(pad, y, contentW, 112);
+      ctx.strokeStyle = cInk;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pad, y, contentW, 112);
+
+      ctx.fillStyle = cInk;
+      ctx.font = `700 15px "Public Sans", sans-serif`;
+      ctx.fillText(`Periode Aktif: ${getPeriodText(activePeriod).toUpperCase()}`, pad + 16, y + 28);
+      ctx.fillText(`Tanggal: ${f.tanggal || `-`}`, pad + 560, y + 28);
+      ctx.font = `400 15px "Public Sans", sans-serif`;
+      ctx.fillText(`Nama Skema: ${f.namaSkema || `-`} (${f.nomorSkema || `-`})`, pad + 16, y + 58);
+      ctx.fillText(`Tempat/TUK: ${f.tempat || `-`}`, pad + 560, y + 58);
+      const timFlat = (f.tim || `-`).replace(/\n+/g, ` | `).slice(0, 105);
+      ctx.fillText(`Tim Validasi: ${timFlat}`, pad + 16, y + 88);
+
+      // Section 1 Summary
+      y += 134;
+      ctx.fillStyle = cPrimary;
+      ctx.fillRect(pad, y, contentW, 34);
+      ctx.fillStyle = cBg;
+      ctx.font = `800 16px "Public Sans", sans-serif`;
+      ctx.fillText(`1. MENYIAPKAN PROSES VALIDASI`, pad + 14, y + 23);
+
+      y += 52;
+      ctx.fillStyle = cInk;
+      ctx.font = `400 14px "Public Sans", sans-serif`;
+      const sec1Items = [
+        `Tujuan & Fokus: ${(f.tujuan || []).join(`, `) || `-`}`,
+        `Konteks & Pendekatan: ${(f.konteks || []).join(`, `) || `-`} | ${(f.pendekatan || []).join(`, `) || `-`}`,
+        `Acuan & Dokumen: ${(f.acuan || []).join(`, `) || `-`} | ${(f.dokumen || []).join(`, `) || `-`}`
+      ];
+      sec1Items.forEach(line => {
+        const lns = wrapTextLines(line, contentW - 10, `14px "Public Sans", sans-serif`);
+        lns.slice(0, 2).forEach(ln => {
+          ctx.fillText(ln, pad, y);
+          y += 20;
+        });
+      });
+
+      // Section 2 Matrix
+      y += 14;
+      ctx.fillStyle = cPrimary;
+      ctx.fillRect(pad, y, contentW, 34);
+      ctx.fillStyle = cBg;
+      ctx.font = `800 16px "Public Sans", sans-serif`;
+      ctx.fillText(`2. KONTRIBUSI DALAM PROSES VALIDASI (ATURAN BUKTI & PRINSIP ASESMEN)`, pad + 14, y + 23);
+
+      y += 42;
+      const colWidths = [46, 442, 160, 60, 60, 60, 60, 60, 60, 60, 60];
+      const headers = [`No`, `Aspek Dalam Kegiatan Validasi`, `Periode`, `V`, `A`, `T`, `M`, `V`, `R`, `F`, `F`];
+
+      // Table Header
+      ctx.fillStyle = cLow;
+      ctx.fillRect(pad, y, contentW, 38);
+      ctx.strokeStyle = cInk;
+      ctx.strokeRect(pad, y, contentW, 38);
+      let cx = pad;
+      ctx.fillStyle = cInk;
+      ctx.font = `700 14px "Public Sans", sans-serif`;
+      headers.forEach((h, i) => {
+        ctx.strokeRect(cx, y, colWidths[i], 38);
+        ctx.fillText(h, cx + (i >= 3 ? 23 : 10), y + 24);
+        cx += colWidths[i];
+      });
+
+      y += 38;
+      ASPECT_PERIOD_MAP.forEach(asp => {
+        const isActive = asp.period === activePeriod;
+        const rowH = 44;
+        ctx.fillStyle = isActive ? cBg : cLow;
+        ctx.fillRect(pad, y, contentW, rowH);
+
+        cx = pad;
+        ctx.strokeStyle = cLine;
+        ctx.strokeRect(cx, y, colWidths[0], rowH);
+        ctx.fillStyle = isActive ? cInk : cMuted;
+        ctx.font = `700 14px "Public Sans", sans-serif`;
+        ctx.fillText(`${asp.no}.`, cx + 12, y + 27);
+        cx += colWidths[0];
+
+        ctx.strokeRect(cx, y, colWidths[1], rowH);
+        ctx.font = isActive ? `700 14px "Public Sans", sans-serif` : `400 14px "Public Sans", sans-serif`;
+        ctx.fillText(asp.name, cx + 10, y + 27);
+        cx += colWidths[1];
+
+        ctx.strokeRect(cx, y, colWidths[2], rowH);
+        ctx.font = `700 12px "Public Sans", sans-serif`;
+        ctx.fillStyle = isActive ? cPos : cMuted;
+        ctx.fillText(isActive ? `AKTIF (${asp.periodLabel})` : `Dikunci`, cx + 10, y + 27);
+        cx += colWidths[2];
+
+        MATRIX_COLS.forEach((col, ci) => {
+          const w = colWidths[3 + ci];
+          const val = isActive ? (f.matrix[`${asp.no}_${col.key}`] || ``) : ``;
+          if (isActive && val === `V`) {
+            ctx.fillStyle = cPosBg;
+            ctx.fillRect(cx, y, w, rowH);
+          } else if (isActive && val === `X`) {
+            ctx.fillStyle = cErrBg;
+            ctx.fillRect(cx, y, w, rowH);
+          }
+          ctx.strokeStyle = cLine;
+          ctx.strokeRect(cx, y, w, rowH);
+
+          ctx.fillStyle = !isActive ? cMuted : (val === `V` ? cPos : (val === `X` ? cErr : cInk));
+          ctx.font = `800 16px "Public Sans", sans-serif`;
+          const sym = !isActive ? `—` : (val === `V` ? `✓` : (val === `X` ? `✗` : `☐`));
+          ctx.fillText(sym, cx + 22, y + 28);
+          cx += w;
+        });
+
+        y += rowH;
+      });
+
+      // Section 3 Findings
+      y += 24;
+      ctx.fillStyle = cPrimary;
+      ctx.fillRect(pad, y, contentW, 34);
+      ctx.fillStyle = cBg;
+      ctx.font = `800 16px "Public Sans", sans-serif`;
+      ctx.fillText(`3. KONTRIBUSI UNTUK HASIL VALIDASI (TEMUAN PLOR & REKOMENDASI)`, pad + 14, y + 23);
+
+      y += 42;
+      ctx.fillStyle = cLow;
+      ctx.fillRect(pad, y, contentW, 34);
+      ctx.strokeStyle = cInk;
+      ctx.strokeRect(pad, y, 48, 34);
+      ctx.strokeRect(pad + 48, y, 540, 34);
+      ctx.strokeRect(pad + 588, y, 540, 34);
+      ctx.fillStyle = cInk;
+      ctx.font = `700 14px "Public Sans", sans-serif`;
+      ctx.fillText(`No`, pad + 12, y + 22);
+      ctx.fillText(`Temuan Validasi (PLOR)`, pad + 58, y + 22);
+      ctx.fillText(`Rekomendasi Perbaikan`, pad + 598, y + 22);
+
+      y += 34;
+      findingsBlocks.forEach((blk, bi) => {
+        ctx.strokeStyle = cLine;
+        ctx.strokeRect(pad, y, 48, blk.h);
+        ctx.strokeRect(pad + 48, y, 540, blk.h);
+        ctx.strokeRect(pad + 588, y, 540, blk.h);
+        ctx.fillStyle = cInk;
+        ctx.font = `700 14px "Public Sans", sans-serif`;
+        ctx.fillText(`${bi + 1}.`, pad + 14, y + 24);
+        ctx.font = `400 14px "Public Sans", sans-serif`;
+        blk.tLines.forEach((ln, li) => ctx.fillText(ln, pad + 58, y + 24 + li * 21));
+        blk.rLines.forEach((ln, li) => ctx.fillText(ln, pad + 598, y + 24 + li * 21));
+        y += blk.h;
+      });
+
+      y += 36;
+      ctx.fillStyle = cMuted;
+      ctx.font = `600 13px "Public Sans", sans-serif`;
+      ctx.fillText(`Diekspor dari Modul Pembelajaran MKVA (M.74SPS03.095.1) — Aturan Baku Aspek: Sebelum (1–3), Saat (4–6), Setelah (7–8).`, pad, y);
+
+      return canvas.toDataURL(`image/png`);
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getPeriodText(p) {
+      if (p === `sebelum`) return `Sebelum Asesmen`;
+      if (p === `saat`) return `Pada Saat Asesmen`;
+      return `Setelah Asesmen`;
+    }
+
+    function showStatusBanner(msg, type) {
+      const banner = document.getElementById(`status-banner`);
+      const text = document.getElementById(`status-banner-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove(`is-positive`, `is-warning`);
+      if (type === `positive`) banner.classList.add(`is-positive`);
+      if (type === `warning`) banner.classList.add(`is-warning`);
+      banner.classList.add(`is-visible`);
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById(`status-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, `&#39;`);
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
+```[cite: 1]
